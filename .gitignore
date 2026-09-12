@@ -1,0 +1,15 @@
+TowerPop/[Ll]ibrary/
+TowerPop/[Tt]emp/
+TowerPop/[Oo]bj/
+TowerPop/[Bb]uild/
+TowerPop/[Bb]uilds/
+TowerPop/[Ll]ogs/
+TowerPop/[Uu]ser[Ss]ettings/
+TowerPop/LunaTemp/
+TowerPop/*.csproj
+TowerPop/*.sln
+TowerPop/.vs/
+TowerPop/.idea/
+*.log
+test-results*.xml
+.superpowers/
