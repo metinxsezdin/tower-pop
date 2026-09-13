@@ -60,6 +60,13 @@ namespace TowerPop.Logic
             if (r1 < 0 || r2 < 0 || r1 >= PlayableRows || r2 >= PlayableRows) return result;
             if (!Adjacent(c1, r1, c2, r2)) return result;
 
+            if (Get(c1, r1).Special == Special.Bomb || Get(c2, r2).Special == Special.Bomb)
+            {
+                result = FireBomb(c1, r1, c2, r2);
+                result.Accepted = true;
+                return result;
+            }
+
             SwapCells(c1, r1, c2, r2);
             if (FindRuns().Count == 0)
             {
@@ -112,6 +119,11 @@ namespace TowerPop.Logic
                         RunCell(found[i], k, out col, out row);
                         marked[Index(col, row)] = true;
                     }
+
+                Array.Clear(created, 0, created.Length);
+                Array.Clear(fired, 0, fired.Length);
+                CreateSpecials(found, hintA, hintB, chain);
+                FireBlades(chain);
 
                 int cleared = ClearMarked(chain);
                 result.Cleared += cleared;
