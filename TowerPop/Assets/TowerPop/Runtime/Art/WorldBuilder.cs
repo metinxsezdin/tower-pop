@@ -32,13 +32,13 @@ namespace TowerPop
             camGo.transform.SetParent(w.Root, false);
             camGo.tag = "MainCamera";
             w.Camera = camGo.AddComponent<Camera>();
-            w.Camera.fieldOfView = 40f;
+            w.Camera.fieldOfView = 30f;
             w.Camera.nearClipPlane = 0.3f;
             w.Camera.farClipPlane = 60f;
             w.Camera.clearFlags = CameraClearFlags.SolidColor;
             w.Camera.backgroundColor = Palette.Sky;
-            camGo.transform.position = new Vector3(0f, 5.0f, -11f);
-            camGo.transform.LookAt(new Vector3(0f, 4.1f, 0f));
+            camGo.transform.position = new Vector3(0f, 11.5f, -16f);
+            camGo.transform.LookAt(new Vector3(0f, 4.0f, 0.4f));
 
             var keyGo = new GameObject("Key");
             keyGo.transform.SetParent(w.Root, false);
