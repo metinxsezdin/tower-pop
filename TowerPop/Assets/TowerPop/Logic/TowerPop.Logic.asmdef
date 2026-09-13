@@ -1,0 +1,1 @@
+{ "name": "TowerPop.Logic", "rootNamespace": "TowerPop.Logic", "references": [], "includePlatforms": [], "excludePlatforms": [], "allowUnsafeCode": false, "overrideReferences": false, "precompiledReferences": [], "autoReferenced": true, "defineConstraints": [], "versionDefines": [], "noEngineReferences": true }

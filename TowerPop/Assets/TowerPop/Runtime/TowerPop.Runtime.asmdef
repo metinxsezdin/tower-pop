@@ -1,0 +1,1 @@
+{ "name": "TowerPop.Runtime", "rootNamespace": "TowerPop", "references": ["TowerPop.Logic", "UnityEngine.UI"], "includePlatforms": [], "excludePlatforms": [], "allowUnsafeCode": false, "overrideReferences": false, "precompiledReferences": [], "autoReferenced": true, "defineConstraints": [], "versionDefines": [], "noEngineReferences": false }
