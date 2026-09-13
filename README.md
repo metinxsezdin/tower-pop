@@ -20,12 +20,12 @@ Hepsi bu klasörden ve **Editor kapalıyken**:
 
 | İş | Komut |
 |---|---|
-| Proje ayarları | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSetup.Configure -logFile Logs/setup.log` |
-| Sembol atlası + Block.mat | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpArt.Generate -logFile Logs/art.log` |
-| Ana sahne | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpScene.Create -logFile Logs/scene.log` |
+| Proje ayarları | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSetup.Configure -logFile TowerPop/Logs/setup.log` |
+| Sembol atlası + Block.mat | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpArt.Generate -logFile TowerPop/Logs/art.log` |
+| Ana sahne | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpScene.Create -logFile TowerPop/Logs/scene.log` |
 | Testler | `unity test TowerPop --mode EditMode --output TowerPop/Logs/tests.xml` |
-| Duman testi | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSmoke.Run -logFile Logs/smoke.log` |
-| Kompozisyon çekimi | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpCapture.CaptureWorld -logFile Logs/capture.log` |
+| Duman testi | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSmoke.Run -logFile TowerPop/Logs/smoke.log` |
+| Kompozisyon çekimi | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpCapture.CaptureWorld -logFile TowerPop/Logs/capture.log` |
 | asmdef'siz export modu | `powershell -File tools/export-mode.ps1 on` / `off` |
 
 ## Mimari
