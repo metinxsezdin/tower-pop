@@ -289,7 +289,10 @@ namespace TowerPop
 
         static void EnsureEventSystem()
         {
-            if (UnityEngine.Object.FindFirstObjectByType<EventSystem>() != null) return;
+            // Playworks derleyicisinin UnityEngine'inde FindFirstObjectByType yok; Unity 6 eskisini obsolete sayar.
+#pragma warning disable 0618
+            if (UnityEngine.Object.FindObjectOfType<EventSystem>() != null) return;
+#pragma warning restore 0618
             var go = new GameObject("EventSystem");
             go.AddComponent<EventSystem>();
             go.AddComponent<StandaloneInputModule>();
