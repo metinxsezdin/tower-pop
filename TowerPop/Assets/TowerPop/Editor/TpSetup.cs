@@ -27,10 +27,24 @@ namespace TowerPop.EditorTools
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.stripUnusedMeshComponents = true;
             Physics.simulationMode = SimulationMode.Script;
+            SetLegacyInput();
 
             EnsureBaseMaterial();
             AssetDatabase.SaveAssets();
             Debug.Log("[TowerPop] proje ayarlari yazildi.");
+        }
+
+        /// Playworks UnityEngine.Input'u destekler; yeni Input System'e güvenmiyoruz.
+        static void SetLegacyInput()
+        {
+            var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            if (assets == null || assets.Length == 0) return;
+            var so = new SerializedObject(assets[0]);
+            var prop = so.FindProperty("activeInputHandler");
+            if (prop == null || prop.intValue == 0) return;
+            prop.intValue = 0;
+            so.ApplyModifiedProperties();
+            Debug.Log("[TowerPop] Active Input Handling = Input Manager (Old).");
         }
 
         public const string EmissiveMatPath = "Assets/TowerPop/Resources/Materials/BaseEmissive.mat";

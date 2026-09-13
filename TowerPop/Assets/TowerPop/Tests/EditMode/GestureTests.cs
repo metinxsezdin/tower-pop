@@ -28,5 +28,31 @@ namespace TowerPop.Tests
             Assert.AreEqual(90f, Gesture.SnapYaw(68f), 1e-4f);
             Assert.AreEqual(-45f, Gesture.SnapYaw(-30f), 1e-4f);
         }
+
+        [Test]
+        public void InterpreterEmitsOneSwapPerTouch()
+        {
+            var s = new SwipeInterpreter { MinSwipePx = 20f, MinCos = 0.7f };
+            float dx;
+            s.Begin(new Vector2(100, 100), true, 3, 2, Dirs);
+            Assert.AreEqual(-1, s.Move(new Vector2(110, 100), out dx));
+            Assert.AreEqual(0, s.Move(new Vector2(150, 102), out dx));
+            Assert.AreEqual(-1, s.Move(new Vector2(250, 102), out dx));
+            Assert.AreEqual(0f, dx, 1e-4f);
+            s.End();
+            Assert.IsFalse(s.Active);
+        }
+
+        [Test]
+        public void InterpreterOffTowerReportsIncrementalRotation()
+        {
+            var s = new SwipeInterpreter { MinSwipePx = 20f, MinCos = 0.7f };
+            float dx;
+            s.Begin(new Vector2(10, 500), false, -1, -1, Dirs);
+            Assert.AreEqual(-1, s.Move(new Vector2(40, 500), out dx));
+            Assert.AreEqual(30f, dx, 1e-4f);
+            s.Move(new Vector2(35, 520), out dx);
+            Assert.AreEqual(-5f, dx, 1e-4f);
+        }
     }
 }
