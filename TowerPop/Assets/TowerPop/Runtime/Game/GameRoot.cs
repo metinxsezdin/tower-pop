@@ -26,6 +26,9 @@ namespace TowerPop
         Tw hintTurn;
         float heightVel;
         float hintIdle;
+        // İpucu kuruldu (kule dönüyor ya da el görünüyor); ResetHint'e dek yenisi aranmaz.
+        bool hintActive;
+        int hintC1, hintR1, hintC2, hintR2;
         bool booted;
         bool paused;
         bool sinking;
@@ -71,12 +74,15 @@ namespace TowerPop
             sinking = false;
             closed = false;
             hintIdle = 0f;
+            hintActive = false;
+            hintTurn = null;
 
             View = WorldBuilder.AttachTower(world, Board, Rise.H);
             input = world.Root.gameObject.AddComponent<TowerInput>();
             input.Init(View, world.Camera);
             input.SwapRequested += OnSwapRequested;
-            input.Touched += OnTouched;
+            input.Touched += OnPlayerInput;
+            input.Rotated += OnPlayerInput;
 
             juice = new Juice(world, View);
             juice.Scored += OnScored;
@@ -92,6 +98,7 @@ namespace TowerPop
             Hud.HideBanner();
         }
 
+        /// rawDt: kırpılmamış gerçek süre (reklam saati, HUD). Simülasyon 0.05 sn ile kırpılır.
         public void Step(float rawDt)
         {
             if (!booted || paused) return;
@@ -99,35 +106,34 @@ namespace TowerPop
             juice.Tick(realDt);
             float dt = realDt * juice.TimeScale;
             Tween.Step(dt);
-            Flow.Tick(realDt, Rise.Lost);
+            Flow.Tick(rawDt, Rise.Lost);
 
             if (Flow.State == AdState.Playing)
             {
                 Rise.Tick(dt);
                 SyncPlayableRows();
-                hintIdle += realDt;
-                if (hintIdle > HintDelay && !View.Busy && !Hud.HandVisible) ShowHint();
             }
             if (Flow.State == AdState.Tutorial || Flow.State == AdState.Playing) Hud.SetTimer(Flow.RoundLeft);
 
             StepHeight(dt);
-            View.Tick(dt);
+            // Çöküşte bloklar enkazdır ve Juice'a aittir; görünüm oynatması onlara dokunmamalı.
+            if (!juice.Collapsing) View.Tick(dt);
             input.Tick(dt);
             robot.Tick(dt, TowerGeometry.TopLocalY(Mathf.Max(0f, DisplayHeight)), Rise.Danger);
             lamp.Tick(dt, Rise.Danger);
             sway.Tick(dt, Rise.Danger);
+            UpdateHint(realDt);
             Hud.SetDanger(Rise.Danger);
-            Hud.Tick(realDt);
+            Hud.Tick(rawDt);
         }
 
         public bool TrySwap(int c1, int r1, int c2, int r2)
         {
             if (Flow.State != AdState.Tutorial && Flow.State != AdState.Playing) return false;
             var res = Board.TrySwap(c1, r1, c2, r2);
-            View.Enqueue(Board.Events);
+            PlayEvents();
             if (!res.Accepted) return false;
-            hintIdle = 0f;
-            Hud.HideHand();
+            ResetHint();
             if (Flow.State == AdState.Tutorial) Flow.OnFirstMove();
             ApplyPush(res);
             return true;
@@ -136,16 +142,21 @@ namespace TowerPop
         public void Retry()
         {
             if (Flow.State != AdState.RetryPrompt) return;
+            if (!AdRules.CanRetry(Flow.AdElapsed, Flow.RetryUsed))
+            {
+                Flow.AcceptRetry(); // pencere kapandı: AdFlow end card'a geçer, oturum yeniden kurulmaz
+                return;
+            }
             BuildSession();
             Flow.AcceptRetry();
         }
 
         void OnSwapRequested(int c1, int r1, int c2, int r2) { TrySwap(c1, r1, c2, r2); }
 
-        void OnTouched()
+        /// Dokunma ya da oyuncunun kuleyi döndürmesi: el gizlenir, ipucu dönüşü durur, ipucu yeniden kurulur.
+        void OnPlayerInput()
         {
-            hintIdle = 0f;
-            if (Flow.State == AdState.Playing) Hud.HideHand();
+            if (Flow.State == AdState.Tutorial || Flow.State == AdState.Playing) ResetHint();
         }
 
         void OnScored(int count, int chain, Vector3 pos)
@@ -158,8 +169,16 @@ namespace TowerPop
             int rows = Rise.PlayableRows;
             if (rows == Board.PlayableRows) return;
             var res = Board.SetPlayableRows(rows);
-            View.Enqueue(Board.Events);
+            PlayEvents();
             ApplyPush(res);
+        }
+
+        /// Tahta olaylarını görünüme verir. Tahta değiştiği için gösterilen ipucu bayatlar.
+        void PlayEvents()
+        {
+            if (Board.Events.Count == 0) return;
+            View.Enqueue(Board.Events);
+            ResetHint();
         }
 
         void ApplyPush(MoveResult res)
@@ -188,27 +207,71 @@ namespace TowerPop
             }
         }
 
-        void ShowHint()
+        void UpdateHint(float realDt)
         {
-            int c1, r1, c2, r2;
-            if (!Board.FindMove(out c1, out r1, out c2, out r2)) return;
-            hintIdle = -1000f;
+            bool tutorial = Flow.State == AdState.Tutorial;
+            if (!tutorial && Flow.State != AdState.Playing) return;
+
+            if (!hintActive)
+            {
+                if (!tutorial) hintIdle += realDt;
+                bool ready = (tutorial || hintIdle > HintDelay) && !View.Busy && !input.Interacting;
+                if (ready && tutorial)
+                {
+                    ShowHint(TutorialBoard.MoveCol, TutorialBoard.FromRow, TutorialBoard.MoveCol, TutorialBoard.ToRow);
+                }
+                else if (ready)
+                {
+                    int c1, r1, c2, r2;
+                    if (Board.FindMove(out c1, out r1, out c2, out r2)) ShowHint(c1, r1, c2, r2);
+                }
+            }
+
+            // Kule yükselir, yalpalar ve döner: el her kare hücrelere yeniden yansıtılır.
+            if (hintActive && Hud.HandVisible) Hud.UpdateHand(HintScreen(hintC1, hintR1), HintScreen(hintC2, hintR2));
+        }
+
+        void ShowHint(int c1, int r1, int c2, int r2)
+        {
+            hintActive = true;
+            hintC1 = c1; hintR1 = r1; hintC2 = c2; hintR2 = r2;
+            KillHintTurn();
             float from = View.Yaw;
             float to = from + Mathf.DeltaAngle(from, 180f - c1 * TowerGeometry.ColumnDegrees);
             if (Mathf.Abs(to - from) < 1f)
             {
-                ShowHandFor(c1, r1, c2, r2);
+                ShowHintHand();
                 return;
             }
-            if (hintTurn != null) hintTurn.Kill();
-            hintTurn = Tween.Run(0.4f, k => View.SetYaw(Mathf.Lerp(from, to, k)), () => ShowHandFor(c1, r1, c2, r2), Ease.InOut);
+            hintTurn = Tween.Run(0.4f, k => View.SetYaw(Mathf.Lerp(from, to, k)), ShowHintHand, Ease.InOut);
         }
 
-        void ShowHandFor(int c1, int r1, int c2, int r2)
+        void ShowHintHand()
         {
+            hintTurn = null;
+            if (!hintActive) return;
             if (Flow.State != AdState.Tutorial && Flow.State != AdState.Playing) return;
-            var cam = world.Camera;
-            Hud.ShowHand(cam.WorldToScreenPoint(View.CellWorld(c1, r1)), cam.WorldToScreenPoint(View.CellWorld(c2, r2)));
+            Hud.ShowHand(HintScreen(hintC1, hintR1), HintScreen(hintC2, hintR2));
+        }
+
+        Vector2 HintScreen(int col, int row)
+        {
+            return world.Camera.WorldToScreenPoint(View.CellWorld(col, row));
+        }
+
+        /// Eli gizler, ipucu dönüşünü durdurur ve bekleme sayacını sıfırlar.
+        void ResetHint()
+        {
+            hintIdle = 0f;
+            hintActive = false;
+            KillHintTurn();
+            Hud.HideHand();
+        }
+
+        void KillHintTurn()
+        {
+            if (hintTurn != null) hintTurn.Kill();
+            hintTurn = null;
         }
 
         void OnState(AdState state)
@@ -217,26 +280,27 @@ namespace TowerPop
             {
                 case AdState.Tutorial:
                     Hud.ShowBanner("SWIPE TO MATCH!");
-                    ShowHandFor(TutorialBoard.MoveCol, TutorialBoard.FromRow, TutorialBoard.MoveCol, TutorialBoard.ToRow);
+                    ShowHint(TutorialBoard.MoveCol, TutorialBoard.FromRow, TutorialBoard.MoveCol, TutorialBoard.ToRow);
                     break;
                 case AdState.Playing:
                     Rise.Paused = false;
                     input.Locked = false;
-                    hintIdle = 0f;
+                    ResetHint();
                     Hud.HideBanner();
                     break;
                 case AdState.Won:
                     input.Locked = true;
                     Rise.Paused = true;
-                    Hud.HideHand();
+                    ResetHint();
                     sinking = true;
                     break;
                 case AdState.Lost:
                     input.Locked = true;
                     Rise.Paused = true;
-                    Hud.HideHand();
+                    ResetHint();
                     lamp.Bonk();
                     sway.Freeze();
+                    View.FinishPlayback();
                     juice.Collapse();
                     robot.Launch(BedLanding, 1.2f);
                     break;
@@ -246,6 +310,7 @@ namespace TowerPop
                 case AdState.EndCard:
                     input.Locked = true;
                     Rise.Paused = true;
+                    ResetHint();
                     Hud.ShowEndCard(Flow.Won, PlayworksBridge.InstallFullGame);
                     PlayworksBridge.GameEnded();
                     break;

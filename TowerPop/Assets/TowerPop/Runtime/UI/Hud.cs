@@ -15,6 +15,8 @@ namespace TowerPop
         public GameObject Root { get; private set; }
         public float DangerFill { get; private set; }
         public bool HandVisible { get { return hand.gameObject.activeSelf; } }
+        public Vector2 HandFrom { get { return handFrom; } }
+        public Vector2 HandTo { get { return handTo; } }
         public bool EndCardVisible { get { return endCard.activeSelf; } }
         public int ActiveFloaters
         {
@@ -128,11 +130,22 @@ namespace TowerPop
 
         public void ShowHand(Vector2 screenFrom, Vector2 screenTo)
         {
-            handFrom = ScreenToLocal(screenFrom);
-            handTo = ScreenToLocal(screenTo);
+            SetHandPoints(screenFrom, screenTo);
             handTime = 0f;
             hand.gameObject.SetActive(true);
             handArrow.gameObject.SetActive(true);
+        }
+
+        /// Görünen eli yeni ekran noktalarına taşır; kaydırma animasyonunun fazını (handTime) korur.
+        public void UpdateHand(Vector2 screenFrom, Vector2 screenTo)
+        {
+            SetHandPoints(screenFrom, screenTo);
+        }
+
+        void SetHandPoints(Vector2 screenFrom, Vector2 screenTo)
+        {
+            handFrom = ScreenToLocal(screenFrom);
+            handTo = ScreenToLocal(screenTo);
             Vector2 mid = (handFrom + handTo) * 0.5f;
             handArrow.anchoredPosition = mid + new Vector2(0f, 90f);
             handArrow.localRotation = Quaternion.FromToRotation(Vector3.right, (Vector3)(handTo - handFrom));

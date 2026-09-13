@@ -108,6 +108,13 @@ namespace TowerPop
             Flush();
         }
 
+        /// Süren ve kuyruktaki fazları anında bitirir (efekt olayı yayınlamadan).
+        /// Yenilgi çöküşünden önce çağrılır: enkaz bloklarına artık oynatma dokunmaz.
+        public void FinishPlayback()
+        {
+            Flush();
+        }
+
         public void Tick(float dt)
         {
             if (current != null)

@@ -70,6 +70,23 @@ namespace TowerPop.Tests
         }
 
         [Test]
+        public void UpdateHandMovesTargetsWithoutRestartingAnimation()
+        {
+            hud.ShowHand(new Vector2(100f, 100f), new Vector2(100f, 300f));
+            hud.Tick(0.55f); // yolun ortası: k = (0.55 − 0.2) / 0.7 = 0.5
+            Vector2 from0 = hud.HandFrom;
+
+            hud.UpdateHand(new Vector2(260f, 180f), new Vector2(260f, 380f));
+            hud.Tick(0f);
+
+            Assert.Greater((hud.HandFrom - from0).magnitude, 1e-3f, "hedef güncellenmedi");
+            var hand = (RectTransform)hud.Root.transform.Find("safe/hand");
+            Vector2 mid = Vector2.Lerp(hud.HandFrom, hud.HandTo, 0.5f);
+            Assert.AreEqual(mid.x, hand.anchoredPosition.x, 0.05f, "animasyon fazı sıfırlandı");
+            Assert.AreEqual(mid.y, hand.anchoredPosition.y, 0.05f, "animasyon fazı sıfırlandı");
+        }
+
+        [Test]
         public void HudCreatesEventSystemOnce()
         {
             var second = new Hud(camGo.GetComponent<Camera>());

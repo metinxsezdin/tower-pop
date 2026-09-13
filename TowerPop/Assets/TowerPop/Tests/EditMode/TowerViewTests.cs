@@ -101,6 +101,25 @@ namespace TowerPop.Tests
         }
 
         [Test]
+        public void FinishPlaybackCompletesQueuedPhasesInstantly()
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                Step(i);
+                view.Enqueue(board.Events);
+            }
+            Tween.Step(0.05f);
+            view.Tick(0.05f);
+            Assert.IsTrue(view.Busy);
+
+            view.FinishPlayback();
+
+            Assert.IsFalse(view.Busy);
+            AssertSync(true);
+            Assert.AreEqual(Board.Cols * Board.Rows, go.GetComponentsInChildren<BlockView>(false).Length);
+        }
+
+        [Test]
         public void RowsBelowPreviewAreHidden()
         {
             view.SetHeight(6.4f);
