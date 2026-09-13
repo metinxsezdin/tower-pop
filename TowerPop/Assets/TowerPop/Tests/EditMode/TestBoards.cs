@@ -29,6 +29,7 @@ namespace TowerPop.Tests
         public static Board Make(int playable, IColorSource source, params string[] rows)
         {
             var board = new Board(source, playable, 1u);
+            board.AutoShuffle = false;
             for (int r = 0; r < Board.Rows; r++)
                 for (int c = 0; c < Board.Cols; c++)
                 {

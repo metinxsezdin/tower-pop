@@ -64,6 +64,7 @@ namespace TowerPop.Logic
             {
                 result = FireBomb(c1, r1, c2, r2);
                 result.Accepted = true;
+                EnsureMove();
                 return result;
             }
 
@@ -78,6 +79,7 @@ namespace TowerPop.Logic
             Emit(EventKind.Swapped, c1, r1, c2, r2, 0, 0, Special.None);
             result = Resolve(Index(c1, r1), Index(c2, r2), 0);
             result.Accepted = true;
+            EnsureMove();
             return result;
         }
 
@@ -89,6 +91,7 @@ namespace TowerPop.Logic
             if (n <= PlayableRows)
             {
                 PlayableRows = n;
+                EnsureMove();
                 return result;
             }
             for (int r = PlayableRows; r < n; r++)
@@ -96,6 +99,7 @@ namespace TowerPop.Logic
             PlayableRows = n;
             result = Resolve(-1, -1, 0);
             result.Accepted = true;
+            EnsureMove();
             return result;
         }
 
