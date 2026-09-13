@@ -276,7 +276,7 @@ MonoBehaviour:
   _usedByLunaBuild: []
   _includedShaderVariants: []
   _excludedShaderVariants: []
-  version: 22
+  version: 26
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0
