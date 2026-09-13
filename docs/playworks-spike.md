@@ -69,6 +69,14 @@ Denemesi 4'ün düzeltmesiyle JS sözdizimi hatası gitti, build dört aşamayı
 | `materials/base missing in exported Resources` | Oyun başlamıyor | Playworks, `Resources` klasöründeki dosyalardan yalnızca sahnede kullanılanları pakete koyuyor. `Mats`/`TowerView` malzemeleri runtime'da `Resources.Load` ile yüklüyor → `null` → `new Material(null)` (`null.handle`) → `GameRoot.Boot` yarıda kalıyor, sonra her karede `null.Tick`. | `luna.json` → `unity.assets.includes` listesine `Materials/Base.mat`, `BaseEmissive.mat`, `Block.mat` ve `Textures/symbols_n.png` eklendi. Editör kapalıyken düzenlendi: açıkken Playworks penceresi dosyayı yeniden yazıyor. |
 | `Changing Shadow Type in runtime is not supported by Luna.` | Hata logu | `WorldBuilder.ConfigureKey` ışığın `shadows` alanını runtime'da ayarlıyordu. | Bu atama `#if !UNITY_LUNA` içinde. Export'ta `Main.unity`'deki `Key` ışığı zaten Soft. |
 
+### Export denemesi 6
+
+Malzemeler pakete girdi. Önizleme hâlâ siyah: konsolda 2482 hata var.
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| `The method "Resources.GetBuiltinResource(Type, String)" is not implemented` | Oyun başlamıyor | Playworks derleyicisi bu metodu kabul ediyor ama runtime'da uygulanmamış. `Hud` constructor'ı ilk satırda patlıyor → `hud` null → her karede `null.SetTimer`. | Yerleşik font yerine `Assets/TowerPop/Resources/Fonts/Fredoka-Bold.ttf` (SIL OFL 1.1, lisans `Fredoka-OFL.txt`). Google Fonts'ta yalnızca değişken sürüm (`wght` 300–700, varsayılan 300) var; `fontTools.varLib.instancer` ile `wght=700 wdth=100` statik kopya üretildi. `Hud` ve `SpikeProbe` `Resources.Load<Font>("Fonts/Fredoka-Bold")` kullanıyor; dosya `luna.json` → `unity.assets.includes` listesinde. Font zaten kalın olduğu için `fontStyle` Normal. `HudFontTests` fontun yüklendiğini ve HUD yazılarının onu kullandığını doğruluyor. |
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)

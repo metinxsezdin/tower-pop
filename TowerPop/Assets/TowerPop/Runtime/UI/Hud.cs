@@ -40,8 +40,8 @@ namespace TowerPop
         public Hud(Camera camera)
         {
             worldCamera = camera;
-            // Playworks yalnızca generic olmayan GetBuiltinResource(Type, string) içerir.
-            font = (Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf");
+            // Playworks'te GetBuiltinResource uygulanmamış; font Resources'tan (luna.json includes).
+            font = Resources.Load<Font>("Fonts/Fredoka-Bold");
             EnsureEventSystem();
 
             Root = new GameObject("hud");
@@ -347,7 +347,7 @@ namespace TowerPop
             Stretch(r);
             var t = r.gameObject.AddComponent<Text>();
             t.font = font;
-            t.fontStyle = FontStyle.Bold;
+            t.fontStyle = FontStyle.Normal; // Fredoka-Bold zaten kalın; sahte bold ekleme.
             t.fontSize = size;
             t.alignment = TextAnchor.MiddleCenter;
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
