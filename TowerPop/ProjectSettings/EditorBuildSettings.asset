@@ -8,6 +8,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/TowerPop/Scenes/Main.unity
     guid: 36545d4db9ada0747a133d22d28a0dde
-  m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
+  m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
