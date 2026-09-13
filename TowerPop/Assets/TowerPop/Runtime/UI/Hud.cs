@@ -36,6 +36,10 @@ namespace TowerPop
         Vector2 handFrom, handTo;
         float handTime;
         Tw comboTween;
+        // Kurulumda saklanır: Playworks'te transform.Find düz Transform döndürüyor, (RectTransform) cast'i patlıyor.
+        Button retryButton, ctaButton;
+        RectTransform retryRect, ctaRect, endPanel;
+        Text endSubtitle;
 
         public Hud(Camera camera)
         {
@@ -188,11 +192,10 @@ namespace TowerPop
 
         public void ShowRetry(Action onRetry)
         {
-            var button = retry.transform.Find("panel/retry").GetComponent<Button>();
-            button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => { retry.SetActive(false); onRetry(); });
+            retryButton.onClick.RemoveAllListeners();
+            retryButton.onClick.AddListener(() => { retry.SetActive(false); onRetry(); });
             retry.SetActive(true);
-            Pulse((RectTransform)retry.transform.Find("panel/retry"));
+            Pulse(retryRect);
         }
 
         public void ShowEndCard(bool won, Action onCta)
@@ -200,14 +203,12 @@ namespace TowerPop
             HideHand();
             HideBanner();
             retry.SetActive(false);
-            endCard.transform.Find("panel/subtitle").GetComponent<Text>().text = won ? "ROBOT RESCUED!" : "SO CLOSE!";
-            var button = endCard.transform.Find("panel/cta").GetComponent<Button>();
-            button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => onCta());
+            endSubtitle.text = won ? "ROBOT RESCUED!" : "SO CLOSE!";
+            ctaButton.onClick.RemoveAllListeners();
+            ctaButton.onClick.AddListener(() => onCta());
             endCard.SetActive(true);
-            var panel = (RectTransform)endCard.transform.Find("panel");
-            Tween.Run(0.45f, k => panel.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, k), null, Ease.OutBack);
-            Pulse((RectTransform)endCard.transform.Find("panel/cta"));
+            Tween.Run(0.45f, k => endPanel.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, k), null, Ease.OutBack);
+            Pulse(ctaRect);
         }
 
         public void Tick(float dt)
@@ -251,7 +252,8 @@ namespace TowerPop
             dim.color = new Color(0f, 0f, 0f, 0.45f);
             var panel = NewRect("panel", root);
             panel.sizeDelta = new Vector2(800f, 400f);
-            Button(panel, "retry", "TRY AGAIN", Palette.Blocks[1], new Vector2(0f, 0f));
+            retryRect = Button(panel, "retry", "TRY AGAIN", Palette.Blocks[1], new Vector2(0f, 0f));
+            retryButton = retryRect.GetComponent<Button>();
             root.gameObject.SetActive(false);
             return root.gameObject;
         }
@@ -273,17 +275,21 @@ namespace TowerPop
             sub.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             sub.rectTransform.anchoredPosition = new Vector2(0f, 60f);
             sub.rectTransform.sizeDelta = new Vector2(880f, 120f);
-            Button(panel, "cta", "PLAY NOW", Palette.Blocks[3], new Vector2(0f, -230f));
+            endPanel = panel;
+            endSubtitle = sub;
+            ctaRect = Button(panel, "cta", "PLAY NOW", Palette.Blocks[3], new Vector2(0f, -230f));
+            ctaButton = ctaRect.GetComponent<Button>();
             root.gameObject.SetActive(false);
             return root.gameObject;
         }
 
-        void Button(RectTransform parent, string name, string text, Color color, Vector2 pos)
+        RectTransform Button(RectTransform parent, string name, string text, Color color, Vector2 pos)
         {
             var rect = Panel(name, parent, UiSprites.Rounded, color, new Vector2(0.5f, 0.5f), pos, new Vector2(660f, 180f));
             rect.gameObject.AddComponent<Button>().targetGraphic = rect.GetComponent<Image>();
             var label = Label("label", rect, text, 84, Color.white);
             label.gameObject.AddComponent<Outline>().effectDistance = new Vector2(3f, -3f);
+            return rect;
         }
 
         void ApplySafeArea()
