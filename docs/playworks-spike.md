@@ -77,6 +77,14 @@ Malzemeler pakete girdi. Önizleme hâlâ siyah: konsolda 2482 hata var.
 |---|---|---|---|
 | `The method "Resources.GetBuiltinResource(Type, String)" is not implemented` | Oyun başlamıyor | Playworks derleyicisi bu metodu kabul ediyor ama runtime'da uygulanmamış. `Hud` constructor'ı ilk satırda patlıyor → `hud` null → her karede `null.SetTimer`. | Yerleşik font yerine `Assets/TowerPop/Resources/Fonts/Fredoka-Bold.ttf` (SIL OFL 1.1, lisans `Fredoka-OFL.txt`). Google Fonts'ta yalnızca değişken sürüm (`wght` 300–700, varsayılan 300) var; `fontTools.varLib.instancer` ile `wght=700 wdth=100` statik kopya üretildi. `Hud` ve `SpikeProbe` `Resources.Load<Font>("Fonts/Fredoka-Bold")` kullanıyor; dosya `luna.json` → `unity.assets.includes` listesinde. Font zaten kalın olduğu için `fontStyle` Normal. `HudFontTests` fontun yüklendiğini ve HUD yazılarının onu kullandığını doğruluyor. |
 
+### Export denemesi 7
+
+Script hataları gitti; oyun kodu çalışıyor. Önizleme yine siyah: render her karede çöküyor.
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| `Cannot read properties of undefined (reading 'getVariant')` — `getShaderVariant / collectShadows / render` | Hiçbir kare çizilmiyor | Motor, ekran-uzayı gölge pass'ını `Hidden/Internal-ScreenSpaceShadows` içindeki `ShadowmapFilter` etiketinden seçiyor (`HardShadow` ya da `PCF_SOFT`). Mod = min(kalite ayarı, ışığın modu). Export edilen shader'ın iki pass'ı da `HardShadow` etiketli, `PCF_SOFT` yok. Soft ışıkta pass `undefined` → çökme. Kalite seviyesi 5 (`shadows: 2`) sorun değil; belirleyici olan ışık. | Key ışığı her yerde `LightShadows.Hard` (`WorldBuilder.ConfigureKey`); `Main.unity` `TpScene.Create` ile yeniden üretildi. `KeyLightTests` Hard bekliyor. Yumuşak gölge Playworks'te yok. |
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)
