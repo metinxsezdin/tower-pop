@@ -130,7 +130,8 @@
                 "Assets/TowerPop/Resources/Materials/Base.mat",
                 "Assets/TowerPop/Resources/Materials/BaseEmissive.mat",
                 "Assets/TowerPop/Resources/Materials/Block.mat",
-                "Assets/TowerPop/Resources/Textures/symbols_n.png"
+                "Assets/TowerPop/Resources/Textures/symbols_n.png",
+                "Assets/TowerPop/Resources/Fonts/Fredoka-Bold.ttf"
             ]
         },
         "scenes": [
@@ -249,10 +250,6 @@
             },
             {
                 "name": "System.TypeCodeValues",
-                "excluded": true
-            },
-            {
-                "name": "System.Type",
                 "excluded": true
             },
             {
@@ -573,10 +570,6 @@
             },
             {
                 "name": "System.NotImplementedException",
-                "excluded": true
-            },
-            {
-                "name": "System.NotSupportedException",
                 "excluded": true
             },
             {
@@ -1500,10 +1493,6 @@
                 "excluded": true
             },
             {
-                "name": "LunaUnity.Utils.PrefabUtil",
-                "excluded": true
-            },
-            {
                 "name": "LunaUnity.Utils.TaskEnumerator",
                 "excluded": true
             },
@@ -2357,18 +2346,6 @@
             },
             {
                 "name": "UnityEngine.ContactPoint",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Font",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.MaterialPropertyBlock",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Mesh",
                 "excluded": true
             },
             {
@@ -4261,7 +4238,7 @@
             },
             {
                 "name": "UnityEngine.LightmapsMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.LightmapsModeLegacy",
@@ -4269,7 +4246,7 @@
             },
             {
                 "name": "UnityEngine.LightRenderMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.LightShadowCasterMode",
@@ -4321,7 +4298,7 @@
             },
             {
                 "name": "UnityEngine.MeshTopology",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.MixedLightingMode",
@@ -4801,7 +4778,7 @@
             },
             {
                 "name": "UnityEngine.Rendering.BlendOp",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.BuiltinRenderTextureType",
@@ -4901,7 +4878,7 @@
             },
             {
                 "name": "UnityEngine.Rendering.LightProbeUsage",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.MeshUpdateFlags",
@@ -4957,7 +4934,7 @@
             },
             {
                 "name": "UnityEngine.Rendering.ReflectionProbeUsage",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.RenderBufferLoadAction",
@@ -5025,7 +5002,7 @@
             },
             {
                 "name": "UnityEngine.Rendering.ShadowCastingMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.ShadowMapPass",
@@ -8416,23 +8393,7 @@
                 "excluded": false
             },
             {
-                "name": "TowerPop.BlockView",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.ChestRig",
-                "excluded": true
-            },
-            {
                 "name": "TowerPop.Ease",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.FxPool",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.FxPool.Piece",
                 "excluded": true
             },
             {
@@ -8440,75 +8401,7 @@
                 "excluded": true
             },
             {
-                "name": "TowerPop.Hud",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Juice",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Juice.Debris",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Juice.Flash",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Juice.Squash",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.LampRig",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.AdRules",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.Board",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.BoardEvent",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.Cell",
-                "excluded": true
-            },
-            {
                 "name": "TowerPop.Logic.MoveResult",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.Rise",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.RiseConfig",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.Rng",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.Run",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.TutorialBoard",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.MeshBuilder",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.ModelSlot",
                 "excluded": true
             },
             {
@@ -8516,51 +8409,11 @@
                 "excluded": true
             },
             {
-                "name": "TowerPop.ProcMesh",
-                "excluded": true
-            },
-            {
                 "name": "TowerPop.QueuedSwap",
                 "excluded": true
             },
             {
-                "name": "TowerPop.RobotRig",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.SwayRig",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.SwipeInterpreter",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.TowerGeometry",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.TowerInput",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.TowerView",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.TowerView.Phase",
-                "excluded": true
-            },
-            {
                 "name": "TowerPop.UiSprites",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.WedgeMesh",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.Logic.Feeder",
                 "excluded": true
             },
             {
@@ -8573,11 +8426,11 @@
             },
             {
                 "name": "TowerPop.Hud.FloaterItem",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TowerPop.Logic.AdState",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TowerPop.Logic.EventKind",
@@ -8585,11 +8438,11 @@
             },
             {
                 "name": "TowerPop.Logic.IColorSource",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TowerPop.Logic.Special",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TowerPop.Mood",
@@ -8606,6 +8459,70 @@
             {
                 "name": "TowerPop.World",
                 "excluded": false
+            },
+            {
+                "name": "Newtonsoft.Json.JsonException",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonPropertyAttribute",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonSerializerSettings",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Utils.AssemblyVersion",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonSerializationException",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.DefaultValueHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Formatting",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonConstructorAttribute",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.JsonIgnoreAttribute",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.NullValueHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.ObjectCreationHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Required",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Serialization.IContractResolver",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Serialization.ISerializationBinder",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.TypeNameHandling",
+                "excluded": true
+            },
+            {
+                "name": "Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver",
+                "excluded": true
             }
         ],
         "unusedMethods": [
@@ -9109,7 +9026,7 @@
                     },
                     {
                         "name": "div",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "mod",
@@ -11689,11 +11606,11 @@
                     },
                     {
                         "name": "equals2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "getHashCode2",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -12737,7 +12654,7 @@
                     },
                     {
                         "name": "Count#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "System$Collections$ICollection$IsSynchronized#get",
@@ -12757,7 +12674,7 @@
                     },
                     {
                         "name": "$ctor2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "$ctor1",
@@ -15417,7 +15334,7 @@
                 "instanceMethods": [
                     {
                         "name": "GetInterpolatedProbe",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HasProbes#get",
@@ -15429,7 +15346,7 @@
                     },
                     {
                         "name": "GetInterpolatedProbeForRenderer",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetBarycentricCoordinatesInTetrahedron",
@@ -15507,7 +15424,7 @@
                     },
                     {
                         "name": "MoveTowards",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LerpAngle",
@@ -15527,7 +15444,7 @@
                     },
                     {
                         "name": "LerpUnclamped",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Approximately",
@@ -15539,7 +15456,7 @@
                     },
                     {
                         "name": "GammaToLinearSpace",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LinearToGammaSpace",
@@ -15807,7 +15724,7 @@
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Contains$2",
@@ -15861,7 +15778,7 @@
                 "instanceMethods": [
                     {
                         "name": "GetInterpolatedProbes",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -15889,11 +15806,11 @@
                     },
                     {
                         "name": "GetEnvironmentProbeForRenderer",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetInterpolatedProbesForRenderer",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "InitializeEnvironmentProbe",
@@ -16049,11 +15966,11 @@
                     },
                     {
                         "name": "UpdateUnityObject",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LoadObjectFromResources",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LoadComponent",
@@ -16101,7 +16018,7 @@
                     },
                     {
                         "name": "GetBuiltinResource",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "NormalizeResourcePath",
@@ -17295,7 +17212,7 @@
                     },
                     {
                         "name": "color#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "shader#get",
@@ -17375,7 +17292,7 @@
                     },
                     {
                         "name": "SetFloat$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetFloat",
@@ -17423,7 +17340,7 @@
                     },
                     {
                         "name": "SetColor$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetColor",
@@ -17687,7 +17604,7 @@
                     },
                     {
                         "name": "localPosition#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "localPosition#set",
@@ -17695,7 +17612,7 @@
                     },
                     {
                         "name": "position#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "position#set",
@@ -17707,7 +17624,7 @@
                     },
                     {
                         "name": "localScale#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "lossyScale#get",
@@ -17735,7 +17652,7 @@
                     },
                     {
                         "name": "localRotation#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "rotation#get",
@@ -17771,11 +17688,11 @@
                     },
                     {
                         "name": "childCount#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "name#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "name#set",
@@ -17839,7 +17756,7 @@
                     },
                     {
                         "name": "GetChild",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "IsChildOf",
@@ -18697,11 +18614,11 @@
                 "instanceMethods": [
                     {
                         "name": "handle#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "handle#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "receiveShadows#get",
@@ -18709,7 +18626,7 @@
                     },
                     {
                         "name": "receiveShadows#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "shadowCastingMode#get",
@@ -18717,7 +18634,7 @@
                     },
                     {
                         "name": "shadowCastingMode#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "motionVectorGenerationMode#get",
@@ -18749,7 +18666,7 @@
                     },
                     {
                         "name": "sharedMaterial#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sharedMaterials#get",
@@ -18837,7 +18754,7 @@
                     },
                     {
                         "name": "lightProbeUsage#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "lightProbeUsage#set",
@@ -18845,7 +18762,7 @@
                     },
                     {
                         "name": "reflectionProbeUsage#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "reflectionProbeUsage#set",
@@ -18853,11 +18770,11 @@
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "$ctor1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -18865,15 +18782,15 @@
                     },
                     {
                         "name": "UpdateProbes",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdateLightProbes",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdateReflectionProbes",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPropertyBlock",
@@ -18885,11 +18802,11 @@
                     },
                     {
                         "name": "SetPropertyBlock",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetPropertyBlock$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HasPropertyBlock",
@@ -23525,15 +23442,15 @@
                     },
                     {
                         "name": "sharedMesh#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdateMeshInHandle",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -25303,11 +25220,11 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
@@ -26373,15 +26290,15 @@
                     },
                     {
                         "name": "OnSwapRequested",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnPlayerInput",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnScored",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SyncPlayableRows",
@@ -26447,7 +26364,7 @@
                     },
                     {
                         "name": "Tick",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AcceptRetry",
@@ -26477,7 +26394,7 @@
                     },
                     {
                         "name": "Emissive",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -26491,7 +26408,7 @@
                     },
                     {
                         "name": "Block",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -26501,23 +26418,23 @@
                 "instanceMethods": [
                     {
                         "name": "Box#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Sphere#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Cylinder#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Cone#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Shade#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -26529,43 +26446,43 @@
                     },
                     {
                         "name": "Part",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Robot",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Chest",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Lamp",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Shelf",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Bed",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Teddy",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ToyCar",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "BlockStack",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Window",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -26623,7 +26540,7 @@
                     },
                     {
                         "name": "Step",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "KillAll",
@@ -26653,7 +26570,7 @@
                     },
                     {
                         "name": "AttachTower",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyEnvironment",
@@ -26722,6 +26639,1926 @@
                     {
                         "name": "Has",
                         "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "System.Type",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "$is",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getTypeCode",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "System.NotSupportedException",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor2",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "LunaUnity.Utils.PrefabUtil",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsPrefabProxy",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Font",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "name#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "dynamic#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "fontSize#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ascent#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "lineHeight#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "texture#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "material#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "material#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RequestCharactersInTexture",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.MaterialPropertyBlock",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "isEmpty#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Clear",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetParameter$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetParameter$4",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetParameter$5",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetParameter",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetParameter$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetParameter$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetFloat$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetFloat",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFloat$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFloat",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetInt$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetInt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetInt$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetInt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMatrix$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMatrix",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMatrix$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMatrix",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTexture$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetTexture$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetColor$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetColor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetColor$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetColor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetVector$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetVector",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetVector$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetVector",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetFloatArray$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetFloatArray",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFloatArray$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFloatArray",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMatrixArray$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMatrixArray",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMatrixArray$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMatrixArray",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetVectorArray$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetVectorArray",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetVectorArray$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetVectorArray",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetBuffer$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetBuffer",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetConstantBuffer$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetConstantBuffer",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopyProbeOcclusionArrayFrom$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopyProbeOcclusionArrayFrom",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopyProbeOcclusionArrayFrom$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopyProbeOcclusionArrayFrom$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopySHCoefficientArraysFrom",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopySHCoefficientArraysFrom$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopySHCoefficientArraysFrom$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CopySHCoefficientArraysFrom$1",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Mesh",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "name#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "name#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "vertices#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "vertices#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv2#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv2#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv3#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv3#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv4#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "uv4#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "normals#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "normals#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "tangents#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "tangents#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "colors#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "colors#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "colors32#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "colors32#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bindposes#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bindposes#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "boneWeights#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "boneWeights#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bounds#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bounds#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "triangles#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "triangles#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "vertexCount#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "subMeshCount#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "subMeshCount#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "blendShapeCount#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "indexFormat#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "indexFormat#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetSubMesh",
+                        "excluded": true
+                    },
+                    {
+                        "name": "MarkDynamic",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UploadMeshData",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Clear",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Clear$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RecalculateBounds",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RecalculateNormals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RecalculateTangents",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ConvertUVChannelToSemantics",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetUVs",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetUVs$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetUVs$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetUVs",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetUVs$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetUVs$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetUVs$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetUVs$4",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetUVs$5",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetVertices",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetVertices",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetNormals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetNormals",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetTangents",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetTangents",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetColors",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetColors$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetColors$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetColors",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetIndices$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetIndices",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetIndices$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetIndices$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetIndices",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetIndices$2",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetTriangles$3",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetTriangles$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetTriangles$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetTriangles",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetTriangles$4",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTriangles",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTriangles$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTriangles$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTriangles$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTopology",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetBoneWeights",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetBoneWeights",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetBlendShapeIndex",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ConvertArrayToListInPlace",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Newtonsoft.Json.JsonConvert",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "stringify",
+                        "excluded": true
+                    },
+                    {
+                        "name": "parse",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getEnumerableElementType",
+                        "excluded": true
+                    },
+                    {
+                        "name": "validateReflectable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultGuard",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getCacheByType",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getMembers",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preRawProcess",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preProcess",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PopulateObject",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BindToName",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BindToType",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SplitFullyQualifiedTypeName",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetAssemblyDelimiterIndex",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Trim",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SerializeObject",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getInstanceBuilder",
+                        "excluded": true
+                    },
+                    {
+                        "name": "createInstance",
+                        "excluded": true
+                    },
+                    {
+                        "name": "needReuse",
+                        "excluded": true
+                    },
+                    {
+                        "name": "tryToGetCastOperator",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DeserializeObject",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.BlockView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Create",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RowY",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Pivot#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Visible#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetCell",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetDim",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetFlash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetPop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetSquash",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Place",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetPose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "KillAnim",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ApplyColor",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.ChestRig",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Open",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Close",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.FxPool",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Spawn",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.FxPool.Piece",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Hud",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FormatTime",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EnsureEventSystem",
+                        "excluded": true
+                    },
+                    {
+                        "name": "NewRect",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Stretch",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Panel",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HandVisible#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HandFrom#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HandTo#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EndCardVisible#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ActiveFloaters#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetLevel",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetTimer",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetDanger",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShowBanner",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HideBanner",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShowHand",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateHand",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetHandPoints",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HideHand",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Floater",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Combo",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShowRetry",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Pulse",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BuildRetry",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BuildEndCard",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Button",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ApplySafeArea",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ScreenToLocal",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Label",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Juice",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Hitstop",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Shake",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnEvent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnPop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Burst",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AddSquash",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AddFlash",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Celebrate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Collapse",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Juice.Debris",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Juice.Flash",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Juice.Squash",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.LampRig",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Bonk",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.AdRules",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CanRetry",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RetryRoundSeconds",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HardCapReached",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.Board",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Wrap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Adjacent",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Index",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Clamp",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RunCell",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RunIndex",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FillEmpty",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrySwap",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetPlayableRows",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Resolve",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ClearMarked",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Collapse",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SwapCells",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Emit",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FindRuns",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HorizontalRuns",
+                        "excluded": true
+                    },
+                    {
+                        "name": "VerticalRuns",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FindMove",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HasMove",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Stabilize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SwapMatches",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EnsureMove",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EmitShuffled",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Shuffle",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CreateSpecials",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CanBecomeSpecial",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FireBlades",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FireBomb",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.BoardEvent",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "toString",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.Cell",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "None#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Of",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Matchable#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsEmpty",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.Rise",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Clamp01",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Lost#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Danger#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PlayableRows#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SecondsPerRing",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TargetH",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PushBack",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetHeight",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.RiseConfig",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.Rng",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "NextUInt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Range",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Value",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.Run",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.TutorialBoard",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Create",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.MeshBuilder",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tri",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Quad",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Build",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.ModelSlot",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Create",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Find",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Part",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.ProcMesh",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Box",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Frustum",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Cylinder",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Sphere",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Dir",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.RobotRig",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildExclaim",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Hop",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Celebrate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Launch",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.SwayRig",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Kick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Freeze",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.SwipeInterpreter",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Begin",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Move",
+                        "excluded": true
+                    },
+                    {
+                        "name": "End",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.TowerGeometry",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "MidRadius#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellCenterLocal",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CellOuterLocal",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TopLocalY",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnRadius",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Pick",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.TowerInput",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsInteracting",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BeginAt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Request",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BlockAt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SnapYaw",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Poll",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.TowerView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Index",
+                        "excluded": false
+                    },
+                    {
+                        "name": "KindOf",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DurationOf",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Busy#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "At",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetYaw",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetHeight",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CellWorld",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Enqueue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ApplyInstant",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FinishPlayback",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Flush",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BeginPhase",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EndPhase",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateVisibility",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Take",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Give",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Move",
+                        "excluded": true
+                    },
+                    {
+                        "name": "MoveRow",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Bounce",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Pop",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Punch",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Hop",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.TowerView.Phase",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.WedgeMesh",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SymbolCell",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Build",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Samples",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AxisDir",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bend",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BendNormal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTri",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.Feeder",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "MakesLine",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "NextColor",
+                        "excluded": false
                     }
                 ]
             }
