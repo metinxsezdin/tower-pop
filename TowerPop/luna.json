@@ -377,10 +377,6 @@
                 "excluded": true
             },
             {
-                "name": "Bridge.GeneratorEnumerator",
-                "excluded": true
-            },
-            {
                 "name": "System.Runtime.Serialization.CollectionDataContractAttribute",
                 "excluded": true
             },
@@ -526,10 +522,6 @@
             },
             {
                 "name": "System.IndexOutOfRangeException",
-                "excluded": true
-            },
-            {
-                "name": "System.InvalidCastException",
                 "excluded": true
             },
             {
@@ -1569,10 +1561,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.ArgumentCache",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.Assertions.Assert",
                 "excluded": true
             },
@@ -1634,10 +1622,6 @@
             },
             {
                 "name": "UnityEngine.ControllerColliderHit",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.CustomYieldInstruction",
                 "excluded": true
             },
             {
@@ -1798,10 +1782,6 @@
             },
             {
                 "name": "UnityEngine.PropertyName",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Random",
                 "excluded": true
             },
             {
@@ -3874,11 +3854,11 @@
             },
             {
                 "name": "UnityEngine.Events.PersistentListenerMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Events.UnityEventCallState",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.EventSystems.EventHandle",
@@ -5490,7 +5470,7 @@
             },
             {
                 "name": "UnityEngine.UI.CanvasUpdate",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.UIElements.AddressMode",
@@ -6230,11 +6210,11 @@
             },
             {
                 "name": "UnityEngine.WaitForEndOfFrame",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.WaitForFixedUpdate",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.RenderObjects",
@@ -6550,11 +6530,11 @@
             },
             {
                 "name": "UnityEngine.UI.CoroutineTween.ColorTween.ColorTweenCallback",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.UI.CoroutineTween.ColorTween.ColorTweenMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.UI.CoroutineTween.FloatTween.FloatTweenCallback",
@@ -8245,14 +8225,6 @@
                 "excluded": false
             },
             {
-                "name": "TowerPop.Logic.MoveResult",
-                "excluded": true
-            },
-            {
-                "name": "TowerPop.QueuedSwap",
-                "excluded": true
-            },
-            {
                 "name": "IAmAnEmptyScriptJustToMakeCodelessProjectsCompileProperty",
                 "excluded": true
             },
@@ -8270,7 +8242,7 @@
             },
             {
                 "name": "TowerPop.Logic.EventKind",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TowerPop.Logic.IColorSource",
@@ -8290,7 +8262,7 @@
             },
             {
                 "name": "TowerPop.TowerView.PhaseKind",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TowerPop.World",
@@ -8898,7 +8870,7 @@
                     },
                     {
                         "name": "clip32",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "clipu32",
@@ -12252,7 +12224,7 @@
                     },
                     {
                         "name": "Current#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "System$Collections$IEnumerator$Current#get",
@@ -12260,11 +12232,11 @@
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "$ctor1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -12272,15 +12244,15 @@
                     },
                     {
                         "name": "Dispose",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "moveNext",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveNextRare",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "System$Collections$IEnumerator$reset",
@@ -12350,7 +12322,7 @@
                     },
                     {
                         "name": "Enqueue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetEnumerator",
@@ -12366,7 +12338,7 @@
                     },
                     {
                         "name": "Dequeue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Peek",
@@ -12386,11 +12358,11 @@
                     },
                     {
                         "name": "SetCapacity",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveNext",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TrimExcess",
@@ -12550,7 +12522,7 @@
                     },
                     {
                         "name": "Peek",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Pop",
@@ -14194,7 +14166,7 @@
                     },
                     {
                         "name": "Sample",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "InternalSample",
@@ -14206,7 +14178,7 @@
                     },
                     {
                         "name": "Next$2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Next$1",
@@ -14218,7 +14190,7 @@
                     },
                     {
                         "name": "NextDouble",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "NextBytes",
@@ -14956,7 +14928,7 @@
                     },
                     {
                         "name": "RemoveAllListeners",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPersistentTarget",
@@ -14968,7 +14940,7 @@
                     },
                     {
                         "name": "UnsafeAddListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UnsafeRemoveListener",
@@ -15264,7 +15236,7 @@
                     },
                     {
                         "name": "LerpAngle",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EllipseClampTo",
@@ -15296,7 +15268,7 @@
                     },
                     {
                         "name": "LinearToGammaSpace",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveTowardsAngle",
@@ -15720,7 +15692,7 @@
                     },
                     {
                         "name": "mixedBakeMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "mixedBakeMode#set",
@@ -16038,7 +16010,7 @@
                     },
                     {
                         "name": "GetLayerIDFromValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetLayerValueFromName",
@@ -16694,11 +16666,11 @@
                 "instanceMethods": [
                     {
                         "name": "Invoke",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AddListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RemoveListener",
@@ -17036,7 +17008,7 @@
                     },
                     {
                         "name": "mainTexture#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "mainTexture#set",
@@ -17200,7 +17172,7 @@
                     },
                     {
                         "name": "GetTexture$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetTexture",
@@ -17500,7 +17472,7 @@
                     },
                     {
                         "name": "forward#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "forward#set",
@@ -17704,7 +17676,7 @@
                     },
                     {
                         "name": "Find",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "FindChild",
@@ -17972,11 +17944,11 @@
                     },
                     {
                         "name": "TriggerOnPreRender",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TriggerOnPostRender",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TriggerOnPreCull",
@@ -19092,7 +19064,7 @@
                     },
                     {
                         "name": "TriggerWillRenderCanvases",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetETC1SupportedCanvasMaterial",
@@ -19120,7 +19092,7 @@
                     },
                     {
                         "name": "overrideSorting#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "overrideSorting#set",
@@ -19128,7 +19100,7 @@
                     },
                     {
                         "name": "sortingLayerID#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sortingLayerID#set",
@@ -19188,7 +19160,7 @@
                     },
                     {
                         "name": "sortingOrder#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sortingOrder#set",
@@ -19364,7 +19336,7 @@
                     },
                     {
                         "name": "highlightedColor#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "highlightedColor#set",
@@ -19372,7 +19344,7 @@
                     },
                     {
                         "name": "pressedColor#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "pressedColor#set",
@@ -19380,7 +19352,7 @@
                     },
                     {
                         "name": "selectedColor#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "selectedColor#set",
@@ -19404,7 +19376,7 @@
                     },
                     {
                         "name": "fadeDuration#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fadeDuration#set",
@@ -19476,7 +19448,7 @@
                     },
                     {
                         "name": "mode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "mode#set",
@@ -19576,7 +19548,7 @@
                     },
                     {
                         "name": "highlightedSprite#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "highlightedSprite#set",
@@ -19584,7 +19556,7 @@
                     },
                     {
                         "name": "pressedSprite#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "pressedSprite#set",
@@ -19592,7 +19564,7 @@
                     },
                     {
                         "name": "selectedSprite#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "selectedSprite#set",
@@ -19690,11 +19662,11 @@
                     },
                     {
                         "name": "FillMesh",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "FromMesh",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -19704,7 +19676,7 @@
                 "instanceMethods": [
                     {
                         "name": "Start",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Init",
@@ -19712,7 +19684,7 @@
                     },
                     {
                         "name": "StartTween",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "StopTween",
@@ -19726,7 +19698,7 @@
                 "instanceMethods": [
                     {
                         "name": "defaultGraphicMaterial#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -19742,11 +19714,11 @@
                     },
                     {
                         "name": "materialForRendering#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "defaultMaterial#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "canvasRenderer#get",
@@ -19766,7 +19738,7 @@
                     },
                     {
                         "name": "depth#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "material#get",
@@ -19786,7 +19758,7 @@
                     },
                     {
                         "name": "color#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "color#set",
@@ -19834,7 +19806,7 @@
                     },
                     {
                         "name": "Rebuild",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetPixelAdjustedRect",
@@ -19898,11 +19870,11 @@
                     },
                     {
                         "name": "UpdateGeometry",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdateMaterial",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnCanvasGroupChanged",
@@ -19910,7 +19882,7 @@
                     },
                     {
                         "name": "Raycast",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "LayoutComplete",
@@ -19918,7 +19890,7 @@
                     },
                     {
                         "name": "GraphicUpdateComplete",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnRectTransformDimensionsChange",
@@ -19988,7 +19960,7 @@
                     },
                     {
                         "name": "GetModifiedMaterial",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Cull",
@@ -20042,7 +20014,7 @@
                 "instanceMethods": [
                     {
                         "name": "sprite#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sprite#set",
@@ -20058,7 +20030,7 @@
                     },
                     {
                         "name": "activeSprite#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "type#get",
@@ -20118,7 +20090,7 @@
                     },
                     {
                         "name": "material#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "material#set",
@@ -20150,7 +20122,7 @@
                     },
                     {
                         "name": "mainTexture#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "hasBorder#get",
@@ -20186,7 +20158,7 @@
                     },
                     {
                         "name": "alphaHitTestMinimumThreshold#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "alphaHitTestMinimumThreshold#set",
@@ -20242,7 +20214,7 @@
                     },
                     {
                         "name": "IsRaycastLocationValid",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MapCoordinate",
@@ -20318,7 +20290,7 @@
                 "instanceMethods": [
                     {
                         "name": "material#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "material#set",
@@ -20326,7 +20298,7 @@
                     },
                     {
                         "name": "fontData#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fontData#set",
@@ -20334,7 +20306,7 @@
                     },
                     {
                         "name": "mainTexture#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "alignment#get",
@@ -22670,19 +22642,19 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Cancel",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Update",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HandleFixedUpdate",
@@ -22694,7 +22666,7 @@
                     },
                     {
                         "name": "MoveNext",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -22998,11 +22970,11 @@
                 "instanceMethods": [
                     {
                         "name": "materialCount#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "materialCount#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "cull#get",
@@ -23070,7 +23042,7 @@
                     },
                     {
                         "name": "SetColor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DisableRectClipping",
@@ -23082,7 +23054,7 @@
                     },
                     {
                         "name": "SetTexture",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetTexture",
@@ -23090,7 +23062,7 @@
                     },
                     {
                         "name": "SetMaterial",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetMaterial$1",
@@ -23102,7 +23074,7 @@
                     },
                     {
                         "name": "SetMesh",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetMesh",
@@ -26118,11 +26090,11 @@
                     },
                     {
                         "name": "TrySwap",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Retry",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnSwapRequested",
@@ -26138,15 +26110,15 @@
                     },
                     {
                         "name": "SyncPlayableRows",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PlayEvents",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyPush",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "StepHeight",
@@ -26196,7 +26168,7 @@
                     },
                     {
                         "name": "OnFirstMove",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Tick",
@@ -26340,7 +26312,7 @@
                     },
                     {
                         "name": "InstallFullGame",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GameEnded",
@@ -26946,7 +26918,7 @@
                     },
                     {
                         "name": "$ctor1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -27262,7 +27234,7 @@
                     },
                     {
                         "name": "Visible#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -27302,7 +27274,7 @@
                     },
                     {
                         "name": "KillAnim",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyColor",
@@ -27328,7 +27300,7 @@
                     },
                     {
                         "name": "Close",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27346,7 +27318,7 @@
                     },
                     {
                         "name": "Spawn",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Tick",
@@ -27454,19 +27426,19 @@
                     },
                     {
                         "name": "Floater",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Combo",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ShowRetry",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ShowEndCard",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Tick",
@@ -27516,11 +27488,11 @@
                     },
                     {
                         "name": "Hitstop",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Shake",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnEvent",
@@ -27532,15 +27504,15 @@
                     },
                     {
                         "name": "Burst",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AddSquash",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AddFlash",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Tick",
@@ -27548,11 +27520,11 @@
                     },
                     {
                         "name": "Celebrate",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Collapse",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27562,7 +27534,7 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27588,7 +27560,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27614,7 +27586,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27632,7 +27604,7 @@
                     },
                     {
                         "name": "Bonk",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27646,11 +27618,11 @@
                     },
                     {
                         "name": "CanRetry",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RetryRoundSeconds",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HardCapReached",
@@ -27672,7 +27644,7 @@
                     },
                     {
                         "name": "Adjacent",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Index",
@@ -27684,7 +27656,7 @@
                     },
                     {
                         "name": "RunCell",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RunIndex",
@@ -27708,51 +27680,51 @@
                     },
                     {
                         "name": "TrySwap",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetPlayableRows",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Resolve",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ClearMarked",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Collapse",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SwapCells",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Emit",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "FindRuns",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HorizontalRuns",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "VerticalRuns",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "FindMove",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HasMove",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Stabilize",
@@ -27760,11 +27732,11 @@
                     },
                     {
                         "name": "SwapMatches",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EnsureMove",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EmitShuffled",
@@ -27776,7 +27748,7 @@
                     },
                     {
                         "name": "CreateSpecials",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CanBecomeSpecial",
@@ -27784,7 +27756,7 @@
                     },
                     {
                         "name": "FireBlades",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "FireBomb",
@@ -27818,7 +27790,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27890,7 +27862,7 @@
                     },
                     {
                         "name": "PlayableRows#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -27902,19 +27874,19 @@
                     },
                     {
                         "name": "SecondsPerRing",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TargetH",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Tick",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PushBack",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetHeight",
@@ -27976,7 +27948,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -28086,15 +28058,15 @@
                     },
                     {
                         "name": "Hop",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Celebrate",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Launch",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -28112,11 +28084,11 @@
                     },
                     {
                         "name": "Kick",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Freeze",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -28202,11 +28174,11 @@
                     },
                     {
                         "name": "Request",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "BlockAt",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SnapYaw",
@@ -28232,11 +28204,11 @@
                     },
                     {
                         "name": "KindOf",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "DurationOf",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Busy#get",
@@ -28248,7 +28220,7 @@
                     },
                     {
                         "name": "At",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetYaw",
@@ -28264,7 +28236,7 @@
                     },
                     {
                         "name": "Enqueue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyInstant",
@@ -28272,7 +28244,7 @@
                     },
                     {
                         "name": "FinishPlayback",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Tick",
@@ -28280,15 +28252,15 @@
                     },
                     {
                         "name": "Flush",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "BeginPhase",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "EndPhase",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdateVisibility",
@@ -28300,23 +28272,23 @@
                     },
                     {
                         "name": "Give",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Move",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveRow",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Bounce",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Pop",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Punch",
@@ -28334,7 +28306,7 @@
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -28420,11 +28392,11 @@
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Invoke",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -29192,7 +29164,7 @@
                     },
                     {
                         "name": "Invoke",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Invoke$1",
@@ -29200,7 +29172,7 @@
                     },
                     {
                         "name": "AddListener",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RemoveListener",
@@ -30346,7 +30318,7 @@
                     },
                     {
                         "name": "highlightedTrigger#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "highlightedTrigger#set",
@@ -30354,7 +30326,7 @@
                     },
                     {
                         "name": "pressedTrigger#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "pressedTrigger#set",
@@ -30362,7 +30334,7 @@
                     },
                     {
                         "name": "selectedTrigger#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "selectedTrigger#set",
@@ -30424,11 +30396,11 @@
                     },
                     {
                         "name": "PerformLayoutRebuildPhases",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PerformGraphicsRebuildPhases",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -30586,11 +30558,11 @@
                     },
                     {
                         "name": "FindRootSortOverrideCanvas",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetStencilDepth",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "IsDescendantOrSelf",
@@ -30678,7 +30650,7 @@
                     },
                     {
                         "name": "rootRaycaster#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ConfigureForEntity",
@@ -30816,7 +30788,7 @@
                     },
                     {
                         "name": "startColor#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "targetColor#get",
@@ -30824,7 +30796,7 @@
                     },
                     {
                         "name": "targetColor#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "tweenMode#get",
@@ -30832,39 +30804,39 @@
                     },
                     {
                         "name": "tweenMode#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "duration#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "duration#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ignoreTimeScale#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ignoreTimeScale#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TweenValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AddOnChangedCallback",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetIgnoreTimescale",
@@ -30876,7 +30848,7 @@
                     },
                     {
                         "name": "ValidTarget",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "getHashCode",
@@ -30888,7 +30860,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -31100,7 +31072,7 @@
                     },
                     {
                         "name": "m_IgnoreReversedGraphics#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "m_IgnoreReversedGraphics#set",
@@ -31184,7 +31156,7 @@
                 "instanceMethods": [
                     {
                         "name": "onClick#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "onClick#set",
@@ -31204,7 +31176,7 @@
                     },
                     {
                         "name": "OnPointerClick",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnSubmit",
@@ -31212,7 +31184,7 @@
                     },
                     {
                         "name": "Press",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnFinishSubmit",
@@ -31234,7 +31206,7 @@
                     },
                     {
                         "name": "ModifyMesh$1",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -31248,7 +31220,7 @@
                     },
                     {
                         "name": "BestNeighbor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SnapYaw",
@@ -31436,7 +31408,7 @@
                 "instanceMethods": [
                     {
                         "name": "Linear",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "In",
@@ -31453,6 +31425,172 @@
                     {
                         "name": "OutBack",
                         "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Random",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "value#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "onUnitSphere#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "insideUnitSphere#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "state#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "state#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "insideUnitCircle#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "rotation#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpherePoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Range$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Range",
+                        "excluded": false
+                    },
+                    {
+                        "name": "InitState",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Logic.MoveResult",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.QueuedSwap",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsStillValid",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Same",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "System.InvalidCastException",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor3",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.ArgumentCache",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Bridge.GeneratorEnumerator",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Current#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getCurrent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getCurrent$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "reset",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.CustomYieldInstruction",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Current#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "moveNext",
+                        "excluded": true
+                    },
+                    {
+                        "name": "reset",
+                        "excluded": true
                     }
                 ]
             }
