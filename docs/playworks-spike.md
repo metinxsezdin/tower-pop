@@ -45,6 +45,13 @@
 |---|---|---|---|
 | Core functionality (578) | Build'i durdurdu | `The type or namespace name 'NUnit' could not be found` ve `Test`/`SetUp`/`TearDown` öznitelikleri (CS0246). Playworks, `unity.scripts.excludes` listesinde olmayan her klasörü derliyor; `TowerPop.Tests.asmdef`'in yalnızca-Editor platform ayarını dikkate almıyor. Derlenen kaynaklar: `Logic`, `Runtime/*` ve `Tests/EditMode` — `Editor` klasörü zaten hariç. | `luna.json` → `unity.scripts.excludes` listesine `**/TowerPop/Tests/` eklendi. Oyun asmdef'leri (`TowerPop.Logic`, `TowerPop.Runtime`) Playworks'te derleniyor; `export-mode.ps1` yedek yoluna gerek yok. |
 
+### Export denemesi 3
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| Core functionality | Build'i durdurdu | `'Light' does not contain a definition for 'type'` — Playworks UnityEngine API'sinde `Light.type` yok (`WorldBuilder` directional ışığı koddan kuruyordu). | Directional `Key` ışığı artık `Main.unity`'ye kaydediliyor (`TpScene`); `WorldBuilder` sahne kökündeki `Key`'i kullanıyor, yoksa (testler, editör çekimi) kendisi oluşturuyor ve tür atamasını `#if !UNITY_LUNA` ile Playworks derlemesinin dışında tutuyor. Işık ayarları `WorldBuilder.ConfigureKey`'de. |
+| Core functionality (2) | Build'i durdurdu | `The non-generic method 'Resources.GetBuiltinResource(Type, string)' cannot be used with type arguments` — `Hud` ve `SpikeProbe` generic `GetBuiltinResource<Font>` kullanıyordu. | `(Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf")`. Yerleşik fontun Playworks'te görünüp görünmediği hâlâ export'ta doğrulanacak. |
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)
