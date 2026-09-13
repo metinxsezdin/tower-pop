@@ -133,12 +133,12 @@ Görselden **bilinçli farklar**:
 
 | Zaman | Olay |
 |---|---|
-| 0–3 sn | Yükselme ve sayaç **durur**. Elle kurulmuş başlangıç tahtası; el işareti zincirleme kombo doğuran hamleyi gösterir. İlk hamleyle yükselme ve 0:45 sayacı başlar. |
+| 0–3 sn | Yükselme ve sayaç **durur**. Elle kurulmuş başlangıç tahtası; el işareti zincirleme kombo doğuran hamleyi gösterir. İlk hamleyle yükselme ve tur sayacı başlar: tur `min(45, 55 − geçen süre − 2.2)` sn (tutorial ~7.8 sn'den uzun beklerse tur kısalır; zafer outrosu yine 55 sn'ye sığar). |
 | Oyun | Serbest oyun. 3 sn hamle yapılmazsa el işareti geçerli bir hamleyi tekrar gösterir. |
-| Bitiş | Zafer ya da yenilgi anı (~2 sn). |
-| Yenilgide | **Bir** tekrar hakkı (aynı başlangıç tahtası, tutorial yok). Tekrar sayacı `min(45, 55 − geçen süre)`; bu 15 sn'nin altındaysa tekrar verilmez, doğrudan end card. |
+| Bitiş | Zafer ya da yenilgi anı (outro 2.2 sn; her zaman 55 sn sınırının içinde biter). |
+| Yenilgide | **Bir** tekrar hakkı (aynı başlangıç tahtası, tutorial yok). Tekrar sayacı `min(45, 55 − geçen süre − 2.2)`; bu 15 sn'nin altındaysa tekrar verilmez, doğrudan end card. Tekrar ekranı açıkken bu süre 15 sn'nin altına düşerse de end card'a geçilir. |
 | Zaferde | Doğrudan end card. |
-| 55 sn (reklam başından) | Durum ne olursa olsun end card zorunlu. |
+| 55 sn (reklam başından) | Durum ne olursa olsun end card zorunlu (güvenlik ağı; normal akışta outro bu andan önce biter). O an zafer outrosundaysa ya da oyuncu yenilmeden oynuyorsa sonuç zafer sayılır. |
 
 **End card:** Tower Pop logosu, stüdyo adı, CTA düğmesi. CTA Unity Playworks'ün
 mağaza/URL açma çağrısıyla (`Luna.Unity.Playable.InstallFullGame`) bağlanır;
@@ -266,3 +266,4 @@ dokusu** ile (Playworks'te post-processing stack yok).
 | Süre ile zafer | Blok hedefi, kuleyi sandığa göm | Görseldeki HUD ile birebir, süre öngörülebilir |
 | Unity 6000.0 LTS + Unity Playworks | PlayCanvas, Three.js; Unity 6000.6 | Kullanıcı seçimi; Playworks 7.2.0 DepoStack'te kurulu ve en fazla 6000.0'ı destekliyor |
 | Önce prosedürel placeholder, sonra model değiştirme | Tripo'yla baştan üretmek | Kullanıcı kararı: önce oyun, modeller `ModelSlot` üzerinden sonra değişir |
+| Zafer/yenilgi outrosu 55 sn sınırının içine sığar: tur ve tekrar süresi `min(45, 55 − geçen − 2.2)`, tekrar hakkı bu süre ≥ 15 sn ise | Sınırı outro kadar uzatmak; outroyu sınırda kesmek | Spec kendi içinde çelişkiliydi (45 sn tur + ~2 sn outro + "55 sn'de durum ne olursa olsun end card"). Tekrar turu `55 − geçen` olunca tur sonu sınırla aynı kareye düşüyor, hayatta kalan oyuncu çöküşsüz "SO CLOSE!" görüyordu (final review, Important 2). Artık outro sınırdan önce biter; sınır yalnızca güvenlik ağıdır ve o anda kazanan/yenilmemiş oyuncunun zaferi korunur. |
