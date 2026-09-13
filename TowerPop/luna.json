@@ -12,6 +12,7 @@
         "scripts": {
             "excludes": [
                 "**/Editor/",
+                "**/TowerPop/Tests/",
                 "**/Luna/RuntimeScripts/",
                 "**/FacebookSDK/",
                 "**/googleads**/",

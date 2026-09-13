@@ -39,6 +39,12 @@
 | LP3007 | Öneri | Özel analitik olayı (custom event) kullanılmıyor. | Şimdilik yok — portföy demosu; istenirse tutorial/zafer/yenilgi/CTA olayları eklenebilir. |
 | LP3011 | Öneri | `LunaPlaygroundFields` kullanılmıyor. | Şimdilik yok — istenirse yükselme hızı, tur süresi gibi ayarlar Playground'dan değiştirilebilir hâle getirilebilir. |
 
+### Export denemesi 2
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| Core functionality (578) | Build'i durdurdu | `The type or namespace name 'NUnit' could not be found` ve `Test`/`SetUp`/`TearDown` öznitelikleri (CS0246). Playworks, `unity.scripts.excludes` listesinde olmayan her klasörü derliyor; `TowerPop.Tests.asmdef`'in yalnızca-Editor platform ayarını dikkate almıyor. Derlenen kaynaklar: `Logic`, `Runtime/*` ve `Tests/EditMode` — `Editor` klasörü zaten hariç. | `luna.json` → `unity.scripts.excludes` listesine `**/TowerPop/Tests/` eklendi. Oyun asmdef'leri (`TowerPop.Logic`, `TowerPop.Runtime`) Playworks'te derleniyor; `export-mode.ps1` yedek yoluna gerek yok. |
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)
