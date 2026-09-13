@@ -8,6 +8,7 @@ TowerPop/[Uu]ser[Ss]ettings/
 TowerPop/LunaTemp/
 TowerPop/*.csproj
 TowerPop/*.sln
+TowerPop/*.slnx
 TowerPop/.vs/
 TowerPop/.idea/
 *.log
