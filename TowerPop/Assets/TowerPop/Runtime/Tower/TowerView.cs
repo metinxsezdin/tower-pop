@@ -293,6 +293,7 @@ namespace TowerPop
             b.SetPop(1f);
             b.SetSquash(Vector3.one);
             b.SetFlash(0f);
+            b.Generation++;
             return b;
         }
 

@@ -13,6 +13,7 @@ namespace TowerPop
         public int TargetCol;
         public int TargetRow;
         public Tw Anim;
+        public int Generation;
 
         Transform pivot;
         MeshFilter filter;
