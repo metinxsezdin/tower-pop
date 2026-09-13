@@ -30,6 +30,17 @@
 | `Assets/TowerPop/Resources/Textures/symbols_n.png` için doku override'ı | Kullanıcı Playworks penceresinden ayarladı: `assets.rules.texture.overrides[]` içinde bu doku için max genişlik **1024**, format `png32` | Sembol normal map atlası 1024×128. `luna.json` varsayılanı (`maxWidth/maxHeight 512`, `quantSize`) atlası 512×64'e küçültüp quantize eder, kabartmalar bozulur. `name` anahtarının proje dokuları için biçimi belgelenmemişti (dosyadaki tek örnek yerleşik `Resources/unity_builtin_extra/Default-Particle`); kullanıcı pencereden ekleyerek çözdü. |
 | `enableRealtimeShadows` | Kullanıcı Playworks penceresinden **true** yaptı | Spec aydınlatması "yönlü ışık + yumuşak gölge"; varsayılan `false` açılmadan export'ta gölge çıkmıyordu. |
 
+### Export denemesi 1 — Build ID `77b99c23-ada2-4810-9bc9-c400c65c6106`
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| **LP3016** | Build'i durdurdu | MSBuild: `.NETFramework,Version=v4.7` referans derlemeleri yok. Playworks 7.2.0 derleyici projesi `Scripts.csproj`'u her build'de `pipeline/templates/LunaCompiler/Scripts/Scripts.csproj.template`'ten üretiyor ve şablon `v4.7` hedefliyor; makinede 4.6.2, 4.7.1, 4.7.2, 4.8 var, 4.7 yok (winget'te 4.7 Developer Pack da yok). | Ortak SDK'da (`stackrunner-unity/playworks/7.2.0`, bu reponun dışında) `Scripts.csproj.template`, `Diagnostics.csproj.template` ve üretilmiş `Scripts.csproj` içinde `v4.7` → `v4.7.2` (4.7'nin API üst kümesi). Yedekler aynı klasörde `*.bak`. Geri almak için `.bak` dosyalarını geri kopyala. Depo Stack export'unu da aynı şekilde etkiler. |
+| **LP1001** | Uyarı | Sahnede sis ve/veya lightmap verisi var; shader stripping gerekli varyantları atabilir. | `TpSetup.SetShaderStripping`: Graphics → Lightmap Modes ve Fog Modes = Custom, bütün modlar dahil (`GraphicsSettings.asset`). |
+| LP3007 | Öneri | Özel analitik olayı (custom event) kullanılmıyor. | Şimdilik yok — portföy demosu; istenirse tutorial/zafer/yenilgi/CTA olayları eklenebilir. |
+| LP3011 | Öneri | `LunaPlaygroundFields` kullanılmıyor. | Şimdilik yok — istenirse yükselme hızı, tur süresi gibi ayarlar Playground'dan değiştirilebilir hâle getirilebilir. |
+
+Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
+
 ### Play mode kontrol listesi (kullanıcı)
 
 - [ ] Üst hap `LEVEL 3 · 0:45 · bar` ekranın üstünde; banner `SWIPE TO MATCH!` altta.
