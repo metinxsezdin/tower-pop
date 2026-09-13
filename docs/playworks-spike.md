@@ -85,6 +85,33 @@ Script hataları gitti; oyun kodu çalışıyor. Önizleme yine siyah: render he
 |---|---|---|---|
 | `Cannot read properties of undefined (reading 'getVariant')` — `getShaderVariant / collectShadows / render` | Hiçbir kare çizilmiyor | Motor, ekran-uzayı gölge pass'ını `Hidden/Internal-ScreenSpaceShadows` içindeki `ShadowmapFilter` etiketinden seçiyor (`HardShadow` ya da `PCF_SOFT`). Mod = min(kalite ayarı, ışığın modu). Export edilen shader'ın iki pass'ı da `HardShadow` etiketli, `PCF_SOFT` yok. Soft ışıkta pass `undefined` → çökme. Kalite seviyesi 5 (`shadows: 2`) sorun değil; belirleyici olan ışık. | Key ışığı her yerde `LightShadows.Hard` (`WorldBuilder.ConfigureKey`); `Main.unity` `TpScene.Create` ile yeniden üretildi. `KeyLightTests` Hard bekliyor. Yumuşak gölge Playworks'te yok. |
 
+### Export denemesi 8
+
+Oyun ilk kez açıldı: konsol temiz, performans "Good". İki sorun var: blok renkleri yanlış, gölge sert.
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| Blok renkleri (hepsi aynı renk) | Oynanış bozuk | Playworks motorunda `setPropertyBlock(e,t){ … this.model._materialPropertyBlocks[t]=e.handle … }`: değerler kopyalanmıyor, `MaterialPropertyBlock` referansı saklanıyor. `BlockView` tek bir `static` blok kullanıyordu → bütün bloklar son ayarlanan rengi gösteriyor. Unity kopyaladığı için editörde görünmüyordu. | `BlockView.props` blok başına instance alanı. `BlockViewPropsTests.EachBlockHasOwnPropertyBlock` paylaşımı yakalıyor. |
+| Yumuşak gölge (deneme) | Görsel | Unity'nin `Internal-ScreenSpaceShadows`'unda 4 SubShader var: `HardShadow`, `HardShadow_FORCE_INV_PROJECTION_IN_PS`, `PCF_SOFT` ve `PCF_SOFT_FORCE_INV_PROJECTION_IN_PS`; son ikisi `#pragma target 3.0` istiyor. Stage1 export'unda yalnızca 2 pass var, ikisi de `HardShadow`. Motorun `PCF_SOFT` dalı var. Hipotez: exporter target 3.0 SubShader'larını atıyor (doğrulanmadı). | `Assets/TowerPop/Shaders/TpScreenSpaceShadows.shader`: aynı isimli kopya; yumuşak SubShader target 3.0 istemiyor (PCF3x3), `ShadowmapFilter` etiketi hem SubShader hem Pass seviyesinde. `TpSetup.SetScreenSpaceShadowShader` Graphics → Screen Space Shadows'a atıyor. Işık şimdilik Hard: önce export'ta `PCF_SOFT` pass'ının çıktığı görülecek, sonra Soft'a geçilecek. |
+
+### Export denemesi 9
+
+Blok renkleri düzeldi (kullanıcı export'ta doğruladı). Gölge denemesinin sonucu:
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| Gölge shader'ı: yalnızca ilk SubShader | Görsel | `TpScreenSpaceShadows` export'a girdi: bundle -1, id 580. Yerleşik `Hidden/Internal-ScreenSpaceShadows` bundle -2'den çıktı: aynı isim yeterli, Graphics Settings ataması gerekmedi. Ama iki pass birebir aynı: etiket `HardShadow`, programlar 15/16–18. Stage1'de `PCF_SOFT` metni yok. Exporter yalnızca ilk SubShader'ı okuyup kopyalıyor, pass seviyesindeki etiketleri de dikkate almıyor. Yerleşik sürümde iki `HardShadow` görünmesinin sebebi de bu. | `PCF_SOFT` SubShader'ı ilk sıraya alındı; export'ta yalnızca yumuşak pass olacak. Key ışığı yeniden Soft (Hard ışık Playworks'te pass bulamaz). `HardShadow` SubShader'ı editör için ikinci sırada. |
+
+### Export denemesi 10
+
+Bu build'de sahne yeniden üretilmemişti: ışık hâlâ Hard, export edilen gölge shader'ı eski sırada (`HardShadow`/`HardShadow`). Gölge denemesi bu build'de test edilmedi. Tur sonunda yeni bir hata çıktı:
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| `Unable to cast type UnityEngine.Transform to type UnityEngine.RectTransform` — `Hud.ShowEndCard` | End card açılmıyor | Playworks'te `transform.Find(...)` düz bir `Transform` döndürüyor ve `(RectTransform)` cast'i patlıyor. `go.transform` (`typeof(RectTransform)` ile oluşturulan GameObject) gerçek RectTransform döndürdüğü için diğer cast'ler çalışıyor. Retry ekranında da aynı desen vardı. | `Hud` retry/CTA butonlarını ve RectTransform'larını, end card panelini ve alt başlığını kurulumda alanlara yazıyor; `transform.Find` kalmadı. `PlayworksTransformFindTests` Runtime kodunda `transform.Find(` desenini yasaklıyor (RED: `Hud.cs` içinde 6 satır). |
+
+`Main.unity` batchmode'da yeniden üretildi: Key ışığı Soft (`m_Type: 2`). Sonraki build hem end card düzeltmesini hem `PCF_SOFT` ilk sıradaki gölge shader'ını test edecek.
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)
