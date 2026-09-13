@@ -29,6 +29,7 @@ namespace TowerPop.EditorTools
             Physics.simulationMode = SimulationMode.Script;
             SetLegacyInput();
             SetShaderStripping();
+            SetShadowmaskMode();
 
             EnsureBaseMaterial();
             AssetDatabase.SaveAssets();
@@ -74,6 +75,20 @@ namespace TowerPop.EditorTools
             }
             so.ApplyModifiedProperties();
             Debug.Log("[TowerPop] Shader stripping: lightmap ve sis modlari Custom, hepsi dahil.");
+        }
+
+        /// Playworks Realtime Shadows dokümanı Quality → Shadowmask Mode = Shadowmask istiyor;
+        /// Unity varsayılanı High ve üstünde Distance Shadowmask. Bütün seviyelerde ayarlanır.
+        static void SetShadowmaskMode()
+        {
+            int current = QualitySettings.GetQualityLevel();
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.shadowmaskMode = ShadowmaskMode.Shadowmask;
+            }
+            QualitySettings.SetQualityLevel(current, false);
+            Debug.Log("[TowerPop] Shadowmask Mode = Shadowmask (bütün kalite seviyeleri).");
         }
 
         public const string EmissiveMatPath = "Assets/TowerPop/Resources/Materials/BaseEmissive.mat";
