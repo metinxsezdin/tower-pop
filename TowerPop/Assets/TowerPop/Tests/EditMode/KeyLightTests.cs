@@ -16,8 +16,8 @@ namespace TowerPop.Tests
                 Assert.AreSame(sceneKey, world.Key);
                 Assert.IsNull(world.Key.transform.parent, "sahne ışığı dünya köküne taşınmamalı");
                 Assert.AreEqual(1.05f, world.Key.intensity, 1e-4f);
-                // Export'ta yalnızca TpScreenSpaceShadows'un ilk (PCF_SOFT) SubShader'ı var; Hard ışık pass bulamaz.
-                Assert.AreEqual(LightShadows.Soft, world.Key.shadows);
+                // Playworks'te yalnızca sert gölge pass'ı export ediliyor; Soft ışık render'ı çökertir.
+                Assert.AreEqual(LightShadows.Hard, world.Key.shadows);
             }
             finally
             {
