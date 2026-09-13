@@ -17,6 +17,10 @@ namespace TowerPop.EditorTools
         [MenuItem("Tower Pop/Sembol atlasını üret")]
         public static void Generate()
         {
+            // Blok dış yüzü kareden ~1.86× daha geniş; sembolleri o oranda dar
+            // çizip yüze gerilince orantılı görünmelerini sağlıyoruz.
+            float aspect = WedgeMesh.OuterFaceAspect;
+
             int w = Cell * CellCount, h = Cell;
             var height = new float[w * h];
             for (int cell = 0; cell < CellCount; cell++)
@@ -25,7 +29,7 @@ namespace TowerPop.EditorTools
                     {
                         float px = (x + 0.5f) / Cell * 2f - 1f;
                         float py = (y + 0.5f) / h * 2f - 1f;
-                        float d = Sdf(cell, new Vector2(px, py));
+                        float d = Sdf(cell, new Vector2(px * aspect, py));
                         height[y * w + cell * Cell + x] = d >= 1e5f ? 0f : Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(-0.06f, 0.06f, d));
                     }
 
@@ -36,7 +40,7 @@ namespace TowerPop.EditorTools
                 {
                     float hx = H(height, w, h, x + 1, y) - H(height, w, h, x - 1, y);
                     float hy = H(height, w, h, x, y + 1) - H(height, w, h, x, y - 1);
-                    var n = new Vector3(-hx * Strength, -hy * Strength, 1f).normalized;
+                    var n = new Vector3(-hx * Strength / aspect, -hy * Strength, 1f).normalized;
                     pixels[y * w + x] = new Color(n.x * 0.5f + 0.5f, n.y * 0.5f + 0.5f, n.z * 0.5f + 0.5f);
                 }
             tex.SetPixels(pixels);

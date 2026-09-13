@@ -65,5 +65,38 @@ namespace TowerPop.Tests
             Assert.AreEqual(WedgeMesh.BombCell, WedgeMesh.SymbolCell(Cell.Colorless, Special.Bomb));
             Assert.AreEqual(WedgeMesh.FlatCell, WedgeMesh.SymbolCell(1234, Special.None));
         }
+
+        [Test]
+        public void OuterFaceAspectMatchesMesh()
+        {
+            var mesh = WedgeMesh.Build(0);
+            float flatU = (WedgeMesh.FlatCell + 0.5f) / WedgeMesh.AtlasCells;
+
+            float minAngle = float.MaxValue, maxAngle = float.MinValue;
+            float minY = float.MaxValue, maxY = float.MinValue;
+            var verts = mesh.vertices;
+            var uvs = mesh.uv;
+            for (int i = 0; i < verts.Length; i++)
+            {
+                if (Mathf.Abs(uvs[i].x - flatU) < 1e-5f) continue;
+                float angle = Mathf.Atan2(verts[i].x, verts[i].z);
+                if (angle < minAngle) minAngle = angle;
+                if (angle > maxAngle) maxAngle = angle;
+                if (verts[i].y < minY) minY = verts[i].y;
+                if (verts[i].y > maxY) maxY = verts[i].y;
+            }
+
+            float height = maxY - minY;
+            float width = (maxAngle - minAngle) * TowerGeometry.OuterRadius;
+            float measured = width / height;
+
+            Assert.Greater(WedgeMesh.OuterFaceAspect, 1.5f);
+            // The 3D corner bevel rounds the outer face's extreme vertices inward on
+            // both the arc and height axes by a similar absolute amount, which skews
+            // the raw vertex bounding-box ratio a few % away from the idealized
+            // flat-face ratio that OuterFaceAspect (and the UV layout) use — hence
+            // the wider-than-usual tolerance here.
+            Assert.AreEqual(measured, WedgeMesh.OuterFaceAspect, measured * 0.05f);
+        }
     }
 }

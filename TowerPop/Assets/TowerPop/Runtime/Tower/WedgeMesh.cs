@@ -18,6 +18,12 @@ namespace TowerPop
         const float GapY = 0.035f;
         const int BevelSteps = 2;
 
+        /// Dış yüzün fiziksel en/boy oranı (bükülmüş genişlik / yükseklik), atlas
+        /// hücrelerini bu yüze göre sıkıştırmak için (bkz. TpArt.Generate).
+        public static readonly float OuterFaceAspect =
+            (TowerGeometry.ColumnDegrees - GapDegrees) * Mathf.Deg2Rad * TowerGeometry.OuterRadius /
+            (TowerGeometry.RingHeight - GapY);
+
         static readonly Mesh[] Cache = new Mesh[AtlasCells];
 
         public static int SymbolCell(int color, Special special)
