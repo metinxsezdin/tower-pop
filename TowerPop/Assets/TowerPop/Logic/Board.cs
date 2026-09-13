@@ -49,7 +49,7 @@ namespace TowerPop.Logic
         {
             for (int r = 0; r < Rows; r++)
                 for (int c = 0; c < Cols; c++)
-                    if (Get(c, r).IsEmpty) Set(c, r, Cell.Of(source.NextColor(this, c, r)));
+                    if (Get(c, r).IsEmpty()) Set(c, r, Cell.Of(source.NextColor(this, c, r)));
         }
 
         public MoveResult TrySwap(int c1, int r1, int c2, int r2)
@@ -161,7 +161,7 @@ namespace TowerPop.Logic
                 for (int read = 0; read < Rows; read++)
                 {
                     var cell = cells[Index(c, read)];
-                    if (cell.IsEmpty) continue;
+                    if (cell.IsEmpty()) continue;
                     if (read != write)
                     {
                         cells[Index(c, write)] = cell;

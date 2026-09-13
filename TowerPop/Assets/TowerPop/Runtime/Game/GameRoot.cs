@@ -215,7 +215,7 @@ namespace TowerPop
             if (!hintActive)
             {
                 if (!tutorial) hintIdle += realDt;
-                bool ready = (tutorial || hintIdle > HintDelay) && !View.Busy && !input.Interacting;
+                bool ready = (tutorial || hintIdle > HintDelay) && !View.Busy && !input.IsInteracting();
                 if (ready && tutorial)
                 {
                     ShowHint(TutorialBoard.MoveCol, TutorialBoard.FromRow, TutorialBoard.MoveCol, TutorialBoard.ToRow);

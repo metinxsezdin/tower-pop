@@ -80,7 +80,10 @@ namespace TowerPop
         {
             key.intensity = 1.05f;
             key.color = new Color(1f, 0.96f, 0.9f);
+#if !UNITY_LUNA
+            // Playworks gölge tipinin runtime'da değişmesini desteklemiyor; export'ta Main.unity'deki Key zaten Soft.
             key.shadows = LightShadows.Soft;
+#endif
             key.shadowStrength = 0.55f;
             key.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
         }

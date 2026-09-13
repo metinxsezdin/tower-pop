@@ -15,7 +15,8 @@ namespace TowerPop.Logic
         public static Cell Of(int color) { return new Cell(color, Special.None); }
         public static Cell None { get { return new Cell(Empty, Special.None); } }
 
-        public bool IsEmpty { get { return Color == Empty; } }
+        // Property değil metot: Playworks TRACE'i 'I' ile başlayan getter'larda bozuk JS üretiyor.
+        public bool IsEmpty() { return Color == Empty; }
         public bool Matchable { get { return Color >= 0; } }
     }
 }

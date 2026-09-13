@@ -57,7 +57,7 @@ namespace TowerPop.Tests
                 for (int c = 0; c < Board.Cols; c++)
                 {
                     var a = b.Get(c, r);
-                    if (a.IsEmpty || a.Special != Special.None) continue;
+                    if (a.IsEmpty() || a.Special != Special.None) continue;
                     var h = b.Get(c + 1, r);
                     if (h.Color == a.Color && h.Special == Special.None) { c1 = c; r1 = r; c2 = c + 1; r2 = r; return true; }
                     if (r + 1 >= b.PlayableRows) continue;

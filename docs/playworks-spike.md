@@ -52,6 +52,23 @@
 | Core functionality | Build'i durdurdu | `'Light' does not contain a definition for 'type'` — Playworks UnityEngine API'sinde `Light.type` yok (`WorldBuilder` directional ışığı koddan kuruyordu). | Directional `Key` ışığı artık `Main.unity`'ye kaydediliyor (`TpScene`); `WorldBuilder` sahne kökündeki `Key`'i kullanıyor, yoksa (testler, editör çekimi) kendisi oluşturuyor ve tür atamasını `#if !UNITY_LUNA` ile Playworks derlemesinin dışında tutuyor. Işık ayarları `WorldBuilder.ConfigureKey`'de. |
 | Core functionality (2) | Build'i durdurdu | `The non-generic method 'Resources.GetBuiltinResource(Type, string)' cannot be used with type arguments` — `Hud` ve `SpikeProbe` generic `GetBuiltinResource<Font>` kullanıyordu. | `(Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf")`. Yerleşik fontun Playworks'te görünüp görünmediği hâlâ export'ta doğrulanacak. |
 
+### Export denemesi 4
+
+Build hatasız bitti ama önizleme simsiyah kaldı. Tarayıcı konsolu: `Uncaught SyntaxError: missing ) after argument list`.
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| Çalışma anı (JS sözdizimi) | Oyun hiç başlamıyor | `node --check` ile `LunaTemp/stage4/develop/engine/unity/bin/UnityScriptsCompiler.js` tarandı: Develop build'in izleme kodu `TRACE( "TowerPop.Logic.Cell#IsEmpty"#get", this )` ve `TRACE( "TowerPop.TowerInput#Interacting"#get", this )` üretmiş. Bozulan yalnızca adı `I` ile başlayan property getter'ları. Aynı harfle başlayan metotlar (`Init`, `Index`, `IsStillValid`) ve diğer getter'lar sorunsuz. | `Cell.IsEmpty` → `IsEmpty()`, `TowerInput.Interacting` → `IsInteracting()` metoda çevrildi. `PlayworksNamingTests.NoPropertyNameStartsWithI` bu kuralı `TowerPop.Logic` ve `TowerPop.Runtime` için koruyor. |
+
+### Export denemesi 5
+
+Denemesi 4'ün düzeltmesiyle JS sözdizimi hatası gitti, build dört aşamayı da bitirdi. Önizleme yine siyah: konsolda 1300 hata var.
+
+| Kod | Önem | Bulgu | Çözüm |
+|---|---|---|---|
+| `materials/base missing in exported Resources` | Oyun başlamıyor | Playworks, `Resources` klasöründeki dosyalardan yalnızca sahnede kullanılanları pakete koyuyor. `Mats`/`TowerView` malzemeleri runtime'da `Resources.Load` ile yüklüyor → `null` → `new Material(null)` (`null.handle`) → `GameRoot.Boot` yarıda kalıyor, sonra her karede `null.Tick`. | `luna.json` → `unity.assets.includes` listesine `Materials/Base.mat`, `BaseEmissive.mat`, `Block.mat` ve `Textures/symbols_n.png` eklendi. Editör kapalıyken düzenlendi: açıkken Playworks penceresi dosyayı yeniden yazıyor. |
+| `Changing Shadow Type in runtime is not supported by Luna.` | Hata logu | `WorldBuilder.ConfigureKey` ışığın `shadows` alanını runtime'da ayarlıyordu. | Bu atama `#if !UNITY_LUNA` içinde. Export'ta `Main.unity`'deki `Key` ışığı zaten Soft. |
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)

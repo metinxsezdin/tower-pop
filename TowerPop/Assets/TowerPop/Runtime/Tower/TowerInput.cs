@@ -15,7 +15,8 @@ namespace TowerPop
         public event Action Rotated;
 
         /// Parmak basılı ya da bırakma sonrası sütuna oturma sürüyor.
-        public bool Interacting { get { return swipe.Active || (snap != null && !snap.Dead); } }
+        /// Property değil metot: Playworks TRACE'i 'I' ile başlayan getter'larda bozuk JS üretiyor.
+        public bool IsInteracting() { return swipe.Active || (snap != null && !snap.Dead); }
 
         readonly SwipeInterpreter swipe = new SwipeInterpreter();
         readonly Vector2[] dirs = new Vector2[4];
