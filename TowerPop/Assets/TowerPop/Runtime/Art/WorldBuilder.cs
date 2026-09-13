@@ -82,9 +82,9 @@ namespace TowerPop
             key.color = new Color(1f, 0.96f, 0.9f);
 #if !UNITY_LUNA
             // Playworks gölge tipinin runtime'da değişmesini desteklemiyor; export'ta Main.unity'deki Key'in ayarı geçer.
-            // Hard: Playworks, Internal-ScreenSpaceShadows'un yalnızca HardShadow pass'larını export ediyor;
-            // Soft ışıkta render her karede çöküyor. Editör de aynı görünsün diye her yerde Hard.
-            key.shadows = LightShadows.Hard;
+            // Soft: Playworks gölge shader'ının yalnızca ilk SubShader'ını export ediyor. Shaders/TpScreenSpaceShadows
+            // ilk sıraya PCF_SOFT'u koyuyor; export'ta sert pass olmadığından ışık Soft olmak zorunda.
+            key.shadows = LightShadows.Soft;
 #endif
             key.shadowStrength = 0.55f;
             key.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
