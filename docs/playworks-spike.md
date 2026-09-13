@@ -112,6 +112,19 @@ Bu build'de sahne yeniden üretilmemişti: ışık hâlâ Hard, export edilen g�
 
 `Main.unity` batchmode'da yeniden üretildi: Key ışığı Soft (`m_Type: 2`). Sonraki build hem end card düzeltmesini hem `PCF_SOFT` ilk sıradaki gölge shader'ını test edecek.
 
+### Export denemesi 11 — yumuşak gölge denemesi kapatıldı
+
+`PCF_SOFT` ilk sırada ve ışık Soft iken render yine `getShaderVariant / collectShadows` içinde çöktü.
+
+| Kanıt | Değer |
+|---|---|
+| Export edilen etiketler (bundle -1, id 580) | `HardShadow`, `HardShadow`: shader'daki `PCF_SOFT` etiketi yok sayıldı |
+| Stage1 `580.json` içinde `PCF_SOFT` | yok |
+| Stage1 programında `_ShadowMapTexture_TexelSize` (yalnızca PCF kodu kullanır) | 0 geçiş; `unity_WorldToShadow` 88 geçiş: program sert toplayıcı |
+| Stage1 dosya boyutu | 51380 → 51382 bayt: SubShader sırasını değiştirmek programı değiştirmedi |
+
+Sonuç: exporter, ekran-uzayı gölge toplayıcısını SubShader sırasından ve etiketlerden bağımsız olarak sert modda derliyor. Aynı isimli shader yerleşik olanın yerine geçse bile bu yoldan yumuşak gölge çıkmıyor. Deneme `git revert` ile geri alındı: Key ışığı Hard, özel shader silindi. Yumuşaklık gerekirse sert gölgenin üstüne blob gölge dokusu gibi Playworks'ten bağımsız bir yol denenmeli.
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)
