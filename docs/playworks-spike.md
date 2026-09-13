@@ -125,6 +125,17 @@ Bu build'de sahne yeniden üretilmemişti: ışık hâlâ Hard, export edilen g�
 
 Sonuç: exporter, ekran-uzayı gölge toplayıcısını SubShader sırasından ve etiketlerden bağımsız olarak sert modda derliyor. Aynı isimli shader yerleşik olanın yerine geçse bile bu yoldan yumuşak gölge çıkmıyor. Deneme `git revert` ile geri alındı: Key ışığı Hard, özel shader silindi. Yumuşaklık gerekirse sert gölgenin üstüne blob gölge dokusu gibi Playworks'ten bağımsız bir yol denenmeli.
 
+### Export denemesi 12: Shadowmask Mode
+
+[Playworks Realtime Shadows dokümanı](https://docs.lunalabs.io/docs/playable/getting-started/supported-features/plugin-rts/) Hard ve Soft gölgenin desteklendiğini söylüyor ve Quality ayarları için şunları istiyor: Shadowmask Mode = Shadowmask, Shadows = Hard and Soft, Projection = Stable Fit. Dokümandan tek sapmamız High/Very High/Ultra seviyelerindeki Distance Shadowmask'tı. `TpSetup.SetShadowmaskMode` bütün seviyeleri Shadowmask yaptı; ışık Hard kaldı.
+
+| Kanıt | Değer |
+|---|---|
+| Export edilen etiketler (bundle -2, yerleşik shader) | `HardShadow`, `HardShadow` |
+| Stage1 `8.json` | 51380 bayt (ilk export'la birebir aynı), `PCF_SOFT` yok, `_ShadowMapTexture_TexelSize` 0 |
+
+Sonuç: Shadowmask Mode exporter'ın gölge toplayıcısını değiştirmiyor. Dokümana uygun kurulumda bile bu projede export'a yalnızca sert toplayıcı giriyor. Ayar dokümana uygun olduğu için yerinde bırakıldı. Yumuşak görünüm için Playworks gölge sisteminden bağımsız bir yol (blob ya da planar gölge) gerekiyor.
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)
