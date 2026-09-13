@@ -40,7 +40,8 @@ namespace TowerPop
         public Hud(Camera camera)
         {
             worldCamera = camera;
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            // Playworks yalnızca generic olmayan GetBuiltinResource(Type, string) içerir.
+            font = (Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf");
             EnsureEventSystem();
 
             Root = new GameObject("hud");

@@ -40,15 +40,19 @@ namespace TowerPop
             camGo.transform.position = new Vector3(0f, 11.5f, -16f);
             camGo.transform.LookAt(new Vector3(0f, 4.0f, 0.4f));
 
-            var keyGo = new GameObject("Key");
-            keyGo.transform.SetParent(w.Root, false);
-            w.Key = keyGo.AddComponent<Light>();
-            w.Key.type = LightType.Directional;
-            w.Key.intensity = 1.05f;
-            w.Key.color = new Color(1f, 0.96f, 0.9f);
-            w.Key.shadows = LightShadows.Soft;
-            w.Key.shadowStrength = 0.55f;
-            keyGo.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
+            w.Key = FindSceneKey();
+            if (w.Key == null)
+            {
+                // Sahnesiz kurulum (testler, editör çekimi): ışığı biz oluştururuz.
+                var keyGo = new GameObject(KeyLightName);
+                keyGo.transform.SetParent(w.Root, false);
+                w.Key = keyGo.AddComponent<Light>();
+#if !UNITY_LUNA
+                // Playworks'ün Light'ında 'type' yok; export'ta ışık Main.unity'deki Key'den gelir.
+                w.Key.type = LightType.Directional;
+#endif
+            }
+            ConfigureKey(w.Key);
 
             BuildRoom(w.Root);
 
@@ -58,6 +62,27 @@ namespace TowerPop
             w.Lamp = Placeholders.Lamp(w.Root);
             w.Lamp.transform.localPosition = new Vector3(0f, LampAnchorY, 0f);
             return w;
+        }
+
+        public const string KeyLightName = "Key";
+
+        /// Sahneye kaydedilmiş (kökte duran) directional Key ışığı. Playworks'te ışık
+        /// türü koddan ayarlanamadığı için export bu ışığa dayanır. Dünya kökünün
+        /// altındaki ışıklar sayılmaz: tekrar hakkında yok edilecek olanı yakalamayalım.
+        static Light FindSceneKey()
+        {
+            var go = GameObject.Find(KeyLightName);
+            if (go == null || go.transform.parent != null) return null;
+            return go.GetComponent<Light>();
+        }
+
+        public static void ConfigureKey(Light key)
+        {
+            key.intensity = 1.05f;
+            key.color = new Color(1f, 0.96f, 0.9f);
+            key.shadows = LightShadows.Soft;
+            key.shadowStrength = 0.55f;
+            key.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
         }
 
         public static TowerView AttachTower(World world, Board board, float h)

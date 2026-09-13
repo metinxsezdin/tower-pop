@@ -37,7 +37,7 @@ namespace TowerPop
             var txtGo = new GameObject("label");
             txtGo.transform.SetParent(imgGo.transform, false);
             var txt = txtGo.AddComponent<Text>();
-            txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            txt.font = (Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf");
             txt.fontSize = 48;
             txt.alignment = TextAnchor.MiddleCenter;
             txt.color = new Color(0.3f, 0.15f, 0.15f);

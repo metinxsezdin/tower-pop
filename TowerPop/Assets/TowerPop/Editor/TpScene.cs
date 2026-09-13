@@ -15,6 +15,10 @@ namespace TowerPop.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             // Sis ve ortam ışığı sahneye yazılır (Playworks: script'ten ayarlama).
             WorldBuilder.ApplyEnvironment();
+            // Işık sahnede: Playworks'te Light.type koddan ayarlanamıyor.
+            var key = new GameObject(WorldBuilder.KeyLightName).AddComponent<Light>();
+            key.type = LightType.Directional;
+            WorldBuilder.ConfigureKey(key);
             new GameObject("GameRoot").AddComponent<GameRoot>();
             System.IO.Directory.CreateDirectory("Assets/TowerPop/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
