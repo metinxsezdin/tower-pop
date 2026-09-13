@@ -136,6 +136,28 @@ Sonuç: exporter, ekran-uzayı gölge toplayıcısını SubShader sırasından v
 
 Sonuç: Shadowmask Mode exporter'ın gölge toplayıcısını değiştirmiyor. Dokümana uygun kurulumda bile bu projede export'a yalnızca sert toplayıcı giriyor. Ayar dokümana uygun olduğu için yerinde bırakıldı. Yumuşak görünüm için Playworks gölge sisteminden bağımsız bir yol (blob ya da planar gölge) gerekiyor.
 
+### Export denemesi 13 — yumuşak gölgenin kök nedeni: Runtime Analysis varyant stripping'i
+
+Önceki "exporter yalnızca sert toplayıcı derliyor" sonucu yanlıştı. Asıl sebep shader varyant seçimi:
+
+| Kanıt | Değer |
+|---|---|
+| `SVC_Luna.asset` → `_shaderVariants` (projede toplanan) | `Internal-ScreenSpaceShadows` (`fileID: 64`) için `subShaderIndex` 0, 1, 2, 3; yumuşak (2, 3) dahil |
+| `SVC_Luna.asset` → `_usedByLunaBuild` (export'a giden) | `fileID: 64` için yalnızca `subShaderIndex: 0` (HardShadow), `SHADOWS_SINGLE_CASCADE` + `SHADOWS_SPLIT_SPHERES`, platform 5 ve 9. Export'taki iki özdeş `HardShadow` pass'ı buradan geliyor |
+| `luna.json` | `optimiseShaderVariantsExport: true` |
+| [Playworks: Optimising Shaders](https://docs.lunalabs.io/docs/playable/optimise-your-builds/optimising-assets/optimising-shaders/) | "The next build exports only those variants captured by Runtime Analysis." |
+| [Playworks: Runtime Analysis](https://docs.lunalabs.io/docs/playable/optimise-your-builds/runtime-analysis/) | Runtime Analysis develop build tarayıcıda test edilince çalışır. Shaders sekmesinde "Disable Shader Stripping" kutusu var |
+| Exporter DLL | `AddVariantToUsedByLuna`, `AddVariantToIncludes`, `ShaderVariantsTracingData`, `_includedShaderVariants` |
+
+Döngü: ışık Hard → tarayıcıda yalnızca SubShader 0 kullanılıyor ve kaydediliyor → sonraki build'de yumuşak varyant yok → Soft ışık çöküyor → yumuşak varyant hiçbir zaman kaydedilemiyor. Özel shader denemesi de aynı yüzden sonuç vermedi (`_usedByLunaBuild`'de onun da yalnızca SubShader 0'ı var).
+
+Çözüm: Key ışığı yeniden Soft (`WorldBuilder.ConfigureKey`, `KeyLightTests`). Playworks penceresinde Runtime Analysis → Shaders → **Disable Shader Stripping** açılacak; böylece `_shaderVariants`'taki bütün varyantlar pakete girer. Soft build tarayıcıda oynandıktan sonra yumuşak varyant `_usedByLunaBuild`'e kaydedilir; stripping boyut için yeniden açılabilir.
+
+İlk denemede pencerede işaretlenen kutu kaydedilmedi: build sonrası `luna.json` → `disableRuntimeAnalysisForShaders` hâlâ `false`, `_includedShaderVariants` boş ve export yine yalnızca `HardShadow` (Soft ışıkta siyah ekran). Exporter DLL'de bu kutuya karşılık gelen tek ad `disableRuntimeAnalysisForShaders`. Ayarlar editör kapalıyken doğrudan dosyalara yazıldı:
+
+- `luna.json` → `disableRuntimeAnalysisForShaders: true`.
+- `SVC_Luna.asset` → `_includedShaderVariants`: `_usedByLunaBuild`'deki `fileID: 64` / `subShaderIndex: 0` kayıtlarının birebir kopyası, `subShaderIndex: 2` (`PCF_SOFT`) olarak; platform 5 ve 9, `SHADOWS_SINGLE_CASCADE` + `SHADOWS_SPLIT_SPHERES`.
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)
