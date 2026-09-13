@@ -27,8 +27,8 @@
 
 | Ayar | Değer | Neden |
 |---|---|---|
-| `Assets/TowerPop/Resources/Textures/symbols_n.png` için doku override'ı | Textures ayarlarında bu doku için override ekle: max genişlik **1024**, max yükseklik ≥ **128**, compression **none** (varsayılan `quantSize` değil), format `png32` | Sembol normal map atlası 1024×128. `luna.json` varsayılanı (`maxWidth/maxHeight 512`, `quantSize`) atlası 512×64'e küçültüp quantize eder, kabartmalar bozulur. `luna.json` içinde `assets.rules.texture.overrides[]` dizisi var ama `name` anahtarının proje dokuları için biçimi belgelenmemiş (dosyadaki tek örnek yerleşik `Resources/unity_builtin_extra/Default-Particle`); tahminle elle yazılmadı, override pencereden eklenmeli. |
-| `enableRealtimeShadows` | **true** (Playworks penceresinde gerçek zamanlı gölgeleri aç) | Spec aydınlatması "yönlü ışık + yumuşak gölge"; `luna.json`'da şu an `false`, açılmazsa export'ta gölge çıkmaz. |
+| `Assets/TowerPop/Resources/Textures/symbols_n.png` için doku override'ı | Kullanıcı Playworks penceresinden ayarladı: `assets.rules.texture.overrides[]` içinde bu doku için max genişlik **1024**, format `png32` | Sembol normal map atlası 1024×128. `luna.json` varsayılanı (`maxWidth/maxHeight 512`, `quantSize`) atlası 512×64'e küçültüp quantize eder, kabartmalar bozulur. `name` anahtarının proje dokuları için biçimi belgelenmemişti (dosyadaki tek örnek yerleşik `Resources/unity_builtin_extra/Default-Particle`); kullanıcı pencereden ekleyerek çözdü. |
+| `enableRealtimeShadows` | Kullanıcı Playworks penceresinden **true** yaptı | Spec aydınlatması "yönlü ışık + yumuşak gölge"; varsayılan `false` açılmadan export'ta gölge çıkmıyordu. |
 
 ### Play mode kontrol listesi (kullanıcı)
 
