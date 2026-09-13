@@ -76,5 +76,29 @@ namespace TowerPop.Tests
             Assert.AreEqual(1, Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length);
             Object.DestroyImmediate(second.Root);
         }
+
+        [Test]
+        public void CtaPulsesWhileEndCardIsVisible()
+        {
+            // HUD kurulduktan uzun süre sonra gösterilse bile nabız oynamalı.
+            for (int i = 0; i < 150; i++) Tween.Step(0.02f);
+            hud.ShowEndCard(false, () => { });
+            var cta = (RectTransform)hud.Root.transform.Find("safe/endcard/panel/cta");
+            float maxDev = 0f;
+            for (int i = 0; i < 200; i++)
+            {
+                Tween.Step(0.02f);
+                maxDev = Mathf.Max(maxDev, Mathf.Abs(cta.localScale.x - 1f));
+                if (i == 120) Assert.Greater(maxDev, 0.02f, "ilk nabız yok");
+            }
+            // 4 sn sonra hâlâ nabız atıyor (tekrarlıyor).
+            float lateDev = 0f;
+            for (int i = 0; i < 60; i++)
+            {
+                Tween.Step(0.02f);
+                lateDev = Mathf.Max(lateDev, Mathf.Abs(cta.localScale.x - 1f));
+            }
+            Assert.Greater(lateDev, 0.02f, "nabız tekrarlamıyor");
+        }
     }
 }

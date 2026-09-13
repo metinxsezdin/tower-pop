@@ -178,6 +178,7 @@ namespace TowerPop
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => { retry.SetActive(false); onRetry(); });
             retry.SetActive(true);
+            Pulse((RectTransform)retry.transform.Find("panel/retry"));
         }
 
         public void ShowEndCard(bool won, Action onCta)
@@ -192,6 +193,7 @@ namespace TowerPop
             endCard.SetActive(true);
             var panel = (RectTransform)endCard.transform.Find("panel");
             Tween.Run(0.45f, k => panel.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, k), null, Ease.OutBack);
+            Pulse((RectTransform)endCard.transform.Find("panel/cta"));
         }
 
         public void Tick(float dt)
@@ -220,6 +222,11 @@ namespace TowerPop
                 c.a = f.Age < 0.6f ? 1f : 1f - (f.Age - 0.6f) / 0.4f;
                 f.Text.color = c;
             }
+        }
+
+        void Pulse(RectTransform rect)
+        {
+            Tween.Run(1.2f, k => { if (rect != null) rect.localScale = Vector3.one * (1f + Mathf.Sin(k * Mathf.PI * 2f) * 0.04f); }, () => { if (rect != null && rect.gameObject.activeInHierarchy) Pulse(rect); else if (rect != null) rect.localScale = Vector3.one; }, Ease.Linear);
         }
 
         GameObject BuildRetry()
@@ -263,7 +270,6 @@ namespace TowerPop
             rect.gameObject.AddComponent<Button>().targetGraphic = rect.GetComponent<Image>();
             var label = Label("label", rect, text, 84, Color.white);
             label.gameObject.AddComponent<Outline>().effectDistance = new Vector2(3f, -3f);
-            Tween.Run(1.2f, k => { if (rect != null) rect.localScale = Vector3.one * (1f + Mathf.Sin(k * Mathf.PI * 2f) * 0.04f); }, null, Ease.Linear);
         }
 
         void ApplySafeArea()
