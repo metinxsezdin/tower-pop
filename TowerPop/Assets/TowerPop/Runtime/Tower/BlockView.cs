@@ -6,7 +6,8 @@ namespace TowerPop
 {
     public sealed class BlockView : MonoBehaviour
     {
-        static MaterialPropertyBlock props;
+        // Blok başına ayrı: Playworks SetPropertyBlock değerleri kopyalamıyor, referansı saklıyor.
+        MaterialPropertyBlock props;
 
         public int ColorId { get; private set; }
         public Special Special { get; private set; }
