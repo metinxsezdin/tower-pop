@@ -28,6 +28,7 @@ namespace TowerPop.EditorTools
             PlayerSettings.stripUnusedMeshComponents = true;
             Physics.simulationMode = SimulationMode.Script;
             SetLegacyInput();
+            SetShaderStripping();
 
             EnsureBaseMaterial();
             AssetDatabase.SaveAssets();
@@ -45,6 +46,34 @@ namespace TowerPop.EditorTools
             prop.intValue = 0;
             so.ApplyModifiedProperties();
             Debug.Log("[TowerPop] Active Input Handling = Input Manager (Old).");
+        }
+
+        /// Playworks LP1001: sahnede sis var (ApplyEnvironment). Otomatik stripping sis ve
+        /// lightmap varyantlarını atabilir; ikisini Custom yapıp bütün modları tutuyoruz.
+        static void SetShaderStripping()
+        {
+            var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset");
+            if (assets == null || assets.Length == 0) return;
+            var so = new SerializedObject(assets[0]);
+            string[] custom = { "m_LightmapStripping", "m_FogStripping" };
+            string[] keep =
+            {
+                "m_LightmapKeepPlain", "m_LightmapKeepDirCombined", "m_LightmapKeepDynamicPlain",
+                "m_LightmapKeepDynamicDirCombined", "m_LightmapKeepShadowMask", "m_LightmapKeepSubtractive",
+                "m_FogKeepLinear", "m_FogKeepExp", "m_FogKeepExp2",
+            };
+            foreach (var name in custom)
+            {
+                var prop = so.FindProperty(name);
+                if (prop != null) prop.intValue = 1;
+            }
+            foreach (var name in keep)
+            {
+                var prop = so.FindProperty(name);
+                if (prop != null) prop.boolValue = true;
+            }
+            so.ApplyModifiedProperties();
+            Debug.Log("[TowerPop] Shader stripping: lightmap ve sis modlari Custom, hepsi dahil.");
         }
 
         public const string EmissiveMatPath = "Assets/TowerPop/Resources/Materials/BaseEmissive.mat";
