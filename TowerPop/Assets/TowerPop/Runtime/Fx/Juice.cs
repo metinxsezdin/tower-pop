@@ -175,6 +175,12 @@ namespace TowerPop
             }
         }
 
+        public void Celebrate(Vector3 pos)
+        {
+            Burst(pos, 80, 8f);
+            Shake(0.2f);
+        }
+
         /// Yenilgi: görünen bloklar kuleden kopar ve odaya saçılır.
         public void Collapse()
         {
