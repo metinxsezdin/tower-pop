@@ -203,7 +203,7 @@
             }
         ],
         "disableRuntimeAnalysisForCode": false,
-        "disableRuntimeAnalysisForShaders": false,
+        "disableRuntimeAnalysisForShaders": true,
         "useShadersCache": true,
         "usePreservativeDynamicBatching": true,
         "preventUpdatingRAListWhenRAIsDisabled": false,
@@ -26316,7 +26316,7 @@
                     },
                     {
                         "name": "GameEnded",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -27446,7 +27446,7 @@
                     },
                     {
                         "name": "Pulse",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "BuildRetry",
@@ -27660,7 +27660,7 @@
                     },
                     {
                         "name": "RunIndex",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -27752,7 +27752,7 @@
                     },
                     {
                         "name": "CanBecomeSpecial",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "FireBlades",
@@ -28292,7 +28292,7 @@
                     },
                     {
                         "name": "Punch",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Hop",
@@ -31687,7 +31687,7 @@
     "postprocesses": {
         "ssao": {
             "isActive": false,
-            "samplingQuality": 1,
+            "samplingQuality": 2,
             "normalsQuality": 0,
             "blurQuality": 0,
             "radius": 0.1,
