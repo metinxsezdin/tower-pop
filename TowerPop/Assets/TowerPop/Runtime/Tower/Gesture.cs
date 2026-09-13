@@ -4,6 +4,16 @@ namespace TowerPop
 {
     public static class Gesture
     {
+        public enum TouchStart { Rotate, Block, Ignore }
+
+        /// Kule dışı dokunuş dönmedir; oynanabilir satırdaki blok swap'tır; soluk önizleme
+        /// satırı ya da başka oynanamaz satır üzerindeki dokunuş hiçbir şey yapmaz.
+        public static TouchStart ClassifyStart(bool picked, int row, int playableRows)
+        {
+            if (!picked) return TouchStart.Rotate;
+            return row < playableRows ? TouchStart.Block : TouchStart.Ignore;
+        }
+
         /// neighborDirs: ekran uzayında hücreden komşulara yönler. En iyi eşleşen
         /// komşunun indeksi; kaydırma kısa ya da hiçbir yöne yeterince yakın değilse -1.
         public static int BestNeighbor(Vector2 swipe, Vector2[] neighborDirs, float minLength, float minCos)

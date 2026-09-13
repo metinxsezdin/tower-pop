@@ -30,6 +30,15 @@ namespace TowerPop.Tests
         }
 
         [Test]
+        public void TouchOnNonPlayableRowIsIgnoredNotRotation()
+        {
+            Assert.AreEqual(Gesture.TouchStart.Block, Gesture.ClassifyStart(true, 5, 6));
+            Assert.AreEqual(Gesture.TouchStart.Ignore, Gesture.ClassifyStart(true, 6, 6), "soluk önizleme satırı");
+            Assert.AreEqual(Gesture.TouchStart.Ignore, Gesture.ClassifyStart(true, 11, 6), "gizli satır");
+            Assert.AreEqual(Gesture.TouchStart.Rotate, Gesture.ClassifyStart(false, -1, 6));
+        }
+
+        [Test]
         public void InterpreterEmitsOneSwapPerTouch()
         {
             var s = new SwipeInterpreter { MinSwipePx = 20f, MinCos = 0.7f };

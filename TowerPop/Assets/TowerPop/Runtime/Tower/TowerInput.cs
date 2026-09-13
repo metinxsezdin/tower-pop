@@ -1,4 +1,5 @@
 using System;
+using TowerPop.Logic;
 using UnityEngine;
 
 namespace TowerPop
@@ -10,6 +11,11 @@ namespace TowerPop
         public bool Locked;
         public event Action<int, int, int, int> SwapRequested;
         public event Action Touched;
+        /// Oyuncu sürükleyerek kuleyi döndürdü.
+        public event Action Rotated;
+
+        /// Parmak basılı ya da bırakma sonrası sütuna oturma sürüyor.
+        public bool Interacting { get { return swipe.Active || (snap != null && !snap.Dead); } }
 
         readonly SwipeInterpreter swipe = new SwipeInterpreter();
         readonly Vector2[] dirs = new Vector2[4];
@@ -20,6 +26,8 @@ namespace TowerPop
         Tw snap;
         bool queued;
         int qc1, qr1, qc2, qr2;
+        BlockView qb1, qb2;
+        int qg1, qg2;
 
         public void Init(TowerView towerView, Camera camera)
         {
@@ -43,7 +51,11 @@ namespace TowerPop
                 float dx;
                 int n = swipe.Move(pos, out dx);
                 if (n >= 0) Request(n);
-                if (dx != 0f) view.SetYaw(view.Yaw + Gesture.RotateDegrees(dx, Screen.height));
+                if (dx != 0f)
+                {
+                    view.SetYaw(view.Yaw + Gesture.RotateDegrees(dx, Screen.height));
+                    if (Rotated != null) Rotated();
+                }
             }
             else if (phase == PointerPhase.Ended && swipe.Active)
             {
@@ -55,7 +67,10 @@ namespace TowerPop
             if (queued && !view.Busy)
             {
                 queued = false;
-                if (SwapRequested != null) SwapRequested(qc1, qr1, qc2, qr2);
+                bool valid = QueuedSwap.IsStillValid(view, qc1, qr1, qb1, qg1, qc2, qr2, qb2, qg2);
+                qb1 = null;
+                qb2 = null;
+                if (valid && SwapRequested != null) SwapRequested(qc1, qr1, qc2, qr2);
             }
         }
 
@@ -65,7 +80,11 @@ namespace TowerPop
             var t = view.transform;
             var local = new Ray(t.InverseTransformPoint(ray.origin), t.InverseTransformDirection(ray.direction));
             int col, row;
-            bool hit = TowerGeometry.Pick(local, out col, out row) && row < view.Board.PlayableRows;
+            bool picked = TowerGeometry.Pick(local, out col, out row);
+            var start = Gesture.ClassifyStart(picked, row, view.Board.PlayableRows);
+            if (start == Gesture.TouchStart.Ignore) return;
+
+            bool hit = start == Gesture.TouchStart.Block;
             if (hit)
             {
                 Vector2 center = cam.WorldToScreenPoint(view.CellWorld(col, row));
@@ -93,7 +112,17 @@ namespace TowerPop
                 default: r2 = r1 + 1; break;
             }
             qc1 = c1; qr1 = r1; qc2 = c2; qr2 = r2;
+            // Oynatma sürerken istenen swap sonradan gönderilir: istenen blokları ve nesillerini hatırla.
+            qb1 = BlockAt(c1, r1);
+            qb2 = BlockAt(c2, r2);
+            qg1 = qb1 != null ? qb1.Generation : -1;
+            qg2 = qb2 != null ? qb2.Generation : -1;
             queued = true;
+        }
+
+        BlockView BlockAt(int col, int row)
+        {
+            return row >= 0 && row < Board.Rows ? view.At(col, row) : null;
         }
 
         void SnapYaw()
