@@ -11,7 +11,7 @@ namespace TowerPop
         void Start()
         {
             var baseMat = Resources.Load<Material>("Materials/Base");
-            var go = new GameObject("proc-cube");
+            var go = Objects.Create("proc-cube");
             var mf = go.AddComponent<MeshFilter>();
             var mr = go.AddComponent<MeshRenderer>();
             mf.sharedMesh = BuildCube();
@@ -20,12 +20,12 @@ namespace TowerPop
             mr.sharedMaterial = mat;
             cube = go.transform;
 
-            var canvasGo = new GameObject("canvas");
+            var canvasGo = Objects.Create("canvas");
             var canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvasGo.AddComponent<CanvasScaler>();
 
-            var imgGo = new GameObject("pill");
+            var imgGo = Objects.Create("pill");
             imgGo.transform.SetParent(canvasGo.transform, false);
             var img = imgGo.AddComponent<Image>();
             img.sprite = Sprite.Create(RoundTex(64), new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(24, 24, 24, 24));
@@ -34,7 +34,7 @@ namespace TowerPop
             rt.anchoredPosition = new Vector2(0, 200);
             rt.sizeDelta = new Vector2(420, 110);
 
-            var txtGo = new GameObject("label");
+            var txtGo = Objects.Create("label");
             txtGo.transform.SetParent(imgGo.transform, false);
             var txt = txtGo.AddComponent<Text>();
             txt.font = Resources.Load<Font>("Fonts/Fredoka-Bold");

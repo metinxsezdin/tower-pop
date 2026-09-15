@@ -19,6 +19,24 @@ namespace TowerPop
             }
         }
 
+        static Material blobShadowMat;
+        public static Material BlobShadow
+        {
+            get
+            {
+                if (blobShadowMat == null)
+                {
+                    blobShadowMat = Resources.Load<Material>("Materials/BlobShadow");
+                    if (blobShadowMat == null)
+                    {
+                        blobShadowMat = new Material(Shader.Find("Sprites/Default"));
+                        blobShadowMat.name = "BlobShadow";
+                    }
+                }
+                return blobShadowMat;
+            }
+        }
+
         public static Material Solid(Color c, float gloss = 0.55f)
         {
             Color32 k = c;
@@ -27,7 +45,9 @@ namespace TowerPop
             if (Cache.TryGetValue(key, out m) && m != null) return m;
             m = new Material(Base);
             m.color = c;
+            m.SetColor("_BaseColor", c);
             m.SetFloat("_Glossiness", gloss);
+            m.SetFloat("_Smoothness", gloss);
             Cache[key] = m;
             return m;
         }
@@ -40,6 +60,7 @@ namespace TowerPop
             if (emissiveMat == null) emissiveMat = Resources.Load<Material>("Materials/BaseEmissive");
             var m = new Material(emissiveMat);
             m.color = c;
+            m.SetColor("_BaseColor", c);
             m.SetColor("_EmissionColor", emission);
             return m;
         }

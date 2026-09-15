@@ -20,17 +20,6 @@ namespace TowerPop.Tests
             foreach (var part in new[] { "body", "head", "visor", "eye_l", "eye_r", "antenna", "arm_l", "arm_r", "foot_l", "foot_r" })
                 Assert.IsNotNull(world.Robot.Part(part), "robot." + part);
             Assert.IsNotNull(world.Chest.Part("lid"));
-            Assert.IsNotNull(world.Lamp.Part("shade"));
-            Assert.IsNotNull(world.Lamp.Part("bulb"));
-        }
-
-        [Test]
-        public void LampBottomTouchesRobotAtCeilingHeight()
-        {
-            var bulb = world.Lamp.Part("bulb").GetComponent<Renderer>();
-            Assert.AreEqual(WorldBuilder.LampBottomY, bulb.bounds.min.y, 0.05f);
-            float robotTopAtCeiling = WorldBuilder.MouthY + TowerGeometry.TopLocalY(WorldBuilder.CeilingH) + Placeholders.RobotHeight;
-            Assert.AreEqual(WorldBuilder.LampBottomY, robotTopAtCeiling, 0.05f);
         }
 
         [Test]

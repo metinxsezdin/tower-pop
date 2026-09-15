@@ -8,7 +8,11 @@ namespace TowerPop
 {
     public sealed class Hud
     {
-        const float BarInner = 226f;
+        const float BarInner = 222f;
+        const float BarInset = 14f;
+        const float BarFillH = 40f;
+        /// Çizimli düğmede alttaki basılma dudağı: yazı üst yüzün ortasına bu kadar yukarı.
+        const float ButtonLabelLift = 46f;
 
         sealed class FloaterItem { public RectTransform Rect; public Text Text; public float Age; public bool Alive; }
 
@@ -17,8 +21,7 @@ namespace TowerPop
         public bool HandVisible { get { return hand.gameObject.activeSelf; } }
         public Vector2 HandFrom { get { return handFrom; } }
         public Vector2 HandTo { get { return handTo; } }
-        public bool EndCardVisible { get { return endCard.activeSelf; } }
-        public int ActiveFloaters
+        public bool EndCardVisible { get { return endCard.activeSelf; } }        public int ActiveFloaters
         {
             get { int n = 0; for (int i = 0; i < floaters.Count; i++) if (floaters[i].Alive) n++; return n; }
         }
@@ -30,9 +33,13 @@ namespace TowerPop
         readonly RectTransform barFill;
         readonly Image barFillImage;
         readonly GameObject bannerRoot, endCard, retry;
-        readonly RectTransform hand, handArrow;
+        readonly RectTransform hand, handArrow, exclaim;
         readonly List<FloaterItem> floaters = new List<FloaterItem>(8);
+        readonly CanvasScaler scaler;
+        /// Tehlike dolgusu el çizimi mi (tint çarpılır) yoksa prosedürel mi (düz renk).
+        readonly bool fillArt;
         Rect lastSafe;
+        int lastScreenW, lastScreenH;
         Vector2 handFrom, handTo;
         float handTime;
         Tw comboTween;
@@ -48,14 +55,18 @@ namespace TowerPop
             font = Resources.Load<Font>("Fonts/Fredoka-Bold");
             EnsureEventSystem();
 
-            Root = new GameObject("hud");
+            Root = Objects.Create("hud");
             var canvas = Root.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 10;
-            var scaler = Root.AddComponent<CanvasScaler>();
+            scaler = Root.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080f, 1920f);
-            scaler.matchWidthOrHeight = 0.5f;
+            // Playworks'te koddan eklenen Canvas'ın referencePixelsPerUnit'i 0 kalıyor (CanvasScaler aktarmıyor):
+            // 9-slice kenar kalınlığı border × ref / ppu olduğundan kenarlar sıfıra çöker. Açıkça 100 ver.
+            scaler.referencePixelsPerUnit = 100f;
+            canvas.referencePixelsPerUnit = 100f;
+            ApplyOrientation();
             Root.AddComponent<GraphicRaycaster>();
             canvasRect = (RectTransform)Root.transform;
 
@@ -63,20 +74,21 @@ namespace TowerPop
             Stretch(safe);
 
             // Üst hap
-            var pill = Panel("pill", safe, UiSprites.Rounded, Palette.UiCream, new Vector2(0.5f, 1f), new Vector2(0f, -150f), new Vector2(860f, 136f));
-            var chip = Panel("level_chip", pill, UiSprites.Rounded, new Color(0.91f, 0.84f, 0.78f), new Vector2(0.5f, 0.5f), new Vector2(-270f, 0f), new Vector2(270f, 88f));
+            var pill = ArtPanel("pill", safe, UiArt.Pill, UiSprites.Rounded, Palette.UiCream, new Vector2(0.5f, 1f), new Vector2(0f, -150f), new Vector2(860f, 136f));
+            var chip = ArtPanel("level_chip", pill, UiArt.LevelChip, UiSprites.Rounded, new Color(0.91f, 0.84f, 0.78f), new Vector2(0.5f, 0.5f), new Vector2(-270f, 0f), new Vector2(270f, 88f));
             level = Label("level", chip, "LEVEL 3", 50, Palette.UiBrown);
             var timerRect = NewRect("timer_box", pill);
             timerRect.anchoredPosition = new Vector2(0f, 0f);
             timerRect.sizeDelta = new Vector2(260f, 120f);
             timer = Label("timer", timerRect, "0:45", 92, Palette.UiBrown);
-            var bar = Panel("danger_bar", pill, UiSprites.Rounded, new Color(0.35f, 0.22f, 0.24f), new Vector2(0.5f, 0.5f), new Vector2(262f, 0f), new Vector2(250f, 68f));
-            barFill = Panel("fill", bar, UiSprites.Rounded, Palette.DangerLow, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(BarInner, 46f));
+            var bar = ArtPanel("danger_bar", pill, UiArt.BarFrame, UiSprites.Rounded, new Color(0.35f, 0.22f, 0.24f), new Vector2(0.5f, 0.5f), new Vector2(262f, 0f), new Vector2(250f, 68f));
+            fillArt = UiArt.Load(UiArt.BarFill) != null;
+            barFill = ArtPanel("fill", bar, UiArt.BarFill, UiSprites.Rounded, Palette.DangerLow, new Vector2(0f, 0.5f), new Vector2(BarInset, 0f), new Vector2(BarInner, BarFillH));
             barFill.pivot = new Vector2(0f, 0.5f);
             barFillImage = barFill.GetComponent<Image>();
 
             // Alt banner
-            var bannerRect = Panel("banner", safe, UiSprites.Rounded, Palette.UiCream, new Vector2(0.5f, 0f), new Vector2(0f, 150f), new Vector2(920f, 160f));
+            var bannerRect = ArtPanel("banner", safe, UiArt.Banner, UiSprites.Rounded, Palette.UiCream, new Vector2(0.5f, 0f), new Vector2(0f, 150f), new Vector2(920f, 160f));
             bannerRoot = bannerRect.gameObject;
             banner = Label("text", bannerRect, "SWIPE TO MATCH!", 76, Palette.UiBrown);
 
@@ -88,14 +100,39 @@ namespace TowerPop
             combo.gameObject.AddComponent<Outline>().effectDistance = new Vector2(5f, -5f);
             combo.gameObject.SetActive(false);
 
-            // El işareti
-            handArrow = Panel("hand_arrow", safe, UiSprites.Arrow, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(260f, 130f));
-            handArrow.GetComponent<Image>().raycastTarget = false;
-            hand = Panel("hand", safe, UiSprites.Hand, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(150f, 188f));
-            hand.pivot = new Vector2(0.5f, 0.85f);
-            hand.gameObject.AddComponent<Outline>().effectDistance = new Vector2(3f, -3f);
+            // El işareti. Ok çizimi yukarıyı gösteriyor; kod oku +X yönüne döndürdüğü için çizim -90° çevrili bir çocukta.
+            handArrow = NewRect("hand_arrow", safe);
+            handArrow.sizeDelta = new Vector2(260f, 130f);
+            var arrowArt = UiArt.Load(UiArt.Arrow);
+            var arrowImage = arrowArt != null
+                ? Panel("art", handArrow, arrowArt, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(146f, 195f))
+                : Panel("art", handArrow, UiSprites.Arrow, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(260f, 130f));
+            if (arrowArt != null) arrowImage.localEulerAngles = new Vector3(0f, 0f, -90f);
+            arrowImage.GetComponent<Image>().raycastTarget = false;
+            var handArt = UiArt.Load(UiArt.Hand);
+            hand = Panel("hand", safe, handArt != null ? handArt : UiSprites.Hand, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero,
+                handArt != null ? new Vector2(150f, 218f) : new Vector2(150f, 188f));
+            // Parmak ucu işaret edilen noktada durur.
+            hand.pivot = handArt != null ? new Vector2(0.3f, 0.97f) : new Vector2(0.5f, 0.85f);
+            if (handArt == null) hand.gameObject.AddComponent<Outline>().effectDistance = new Vector2(3f, -3f);
             hand.GetComponent<Image>().raycastTarget = false;
             HideHand();
+
+            // Robotun panik ünlemi: kafasının sağ üstünde, ekran uzayında (konumu her kare GameRoot verir).
+            var exclaimArt = UiArt.Load(UiArt.Exclaim);
+            if (exclaimArt != null)
+            {
+                exclaim = Panel("exclaim", safe, exclaimArt, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(150f, 157f));
+                // Balonun kuyruk ucu robotun kafasına baksın.
+                exclaim.pivot = new Vector2(0.06f, 0.1f);
+            }
+            else
+            {
+                exclaim = Panel("exclaim", safe, UiSprites.Circle, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(110f, 110f));
+                Label("text", exclaim, "!", 90, Palette.DangerHigh);
+            }
+            exclaim.GetComponent<Image>().raycastTarget = false;
+            exclaim.gameObject.SetActive(false);
 
             // +N havuzu
             for (int i = 0; i < 8; i++)
@@ -125,8 +162,11 @@ namespace TowerPop
         public void SetDanger(float danger)
         {
             DangerFill = Mathf.Clamp01(danger);
-            barFill.sizeDelta = new Vector2(Mathf.Max(46f, BarInner * DangerFill), barFill.sizeDelta.y);
-            barFillImage.color = Color.Lerp(Palette.DangerLow, Palette.DangerHigh, DangerFill);
+            barFill.sizeDelta = new Vector2(Mathf.Max(BarFillH, BarInner * DangerFill), barFill.sizeDelta.y);
+            // Çizim zaten turuncu: tint beyazdan kırmızımsıya kayar (çarpım). Prosedürel yedekte düz renk.
+            barFillImage.color = fillArt
+                ? Color.Lerp(Color.white, new Color(1f, 0.45f, 0.45f), DangerFill)
+                : Color.Lerp(Palette.DangerLow, Palette.DangerHigh, DangerFill);
             barFill.gameObject.SetActive(DangerFill > 0.001f);
         }
 
@@ -160,6 +200,15 @@ namespace TowerPop
         {
             hand.gameObject.SetActive(false);
             handArrow.gameObject.SetActive(false);
+        }
+
+        /// Robot paniğindeki ünlem balonu; dünya noktası ekrana yansıtılır.
+        public void SetExclaim(bool visible, Vector3 world, float scale)
+        {
+            if (exclaim.gameObject.activeSelf != visible) exclaim.gameObject.SetActive(visible);
+            if (!visible) return;
+            exclaim.anchoredPosition = ScreenToLocal(worldCamera.WorldToScreenPoint(world));
+            exclaim.localScale = Vector3.one * scale;
         }
 
         public void Floater(Vector3 world, string text)
@@ -213,6 +262,7 @@ namespace TowerPop
 
         public void Tick(float dt)
         {
+            if (Screen.width != lastScreenW || Screen.height != lastScreenH) ApplyOrientation();
             if (Screen.safeArea != lastSafe) ApplySafeArea();
 
             if (hand.gameObject.activeSelf)
@@ -252,7 +302,7 @@ namespace TowerPop
             dim.color = new Color(0f, 0f, 0f, 0.45f);
             var panel = NewRect("panel", root);
             panel.sizeDelta = new Vector2(800f, 400f);
-            retryRect = Button(panel, "retry", "TRY AGAIN", Palette.Blocks[1], new Vector2(0f, 0f));
+            retryRect = Button(panel, "retry", "TRY AGAIN", UiArt.ButtonGreen, Palette.Blocks[1], new Vector2(0f, 0f));
             retryButton = retryRect.GetComponent<Button>();
             root.gameObject.SetActive(false);
             return root.gameObject;
@@ -264,12 +314,21 @@ namespace TowerPop
             Stretch(root);
             var dim = root.gameObject.AddComponent<Image>();
             dim.color = new Color(0.05f, 0.05f, 0.12f, 0.6f);
-            var panel = Panel("panel", root, UiSprites.Rounded, Palette.UiCream, new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(920f, 980f));
-            var titleRect = NewRect("title", panel);
-            titleRect.anchoredPosition = new Vector2(0f, 270f);
-            titleRect.sizeDelta = new Vector2(880f, 220f);
-            var title = Label("text", titleRect, "TOWER POP", 150, Palette.Blocks[0]);
-            title.gameObject.AddComponent<Outline>().effectDistance = new Vector2(6f, -6f);
+            var panel = ArtPanel("panel", root, UiArt.EndCard, UiSprites.Rounded, Palette.UiCream, new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(920f, 980f));
+            var logo = UiArt.Load(UiArt.Logo);
+            if (logo != null)
+            {
+                Panel("title", panel, logo, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0f, 270f),
+                    new Vector2(820f, 820f * logo.rect.height / logo.rect.width));
+            }
+            else
+            {
+                var titleRect = NewRect("title", panel);
+                titleRect.anchoredPosition = new Vector2(0f, 270f);
+                titleRect.sizeDelta = new Vector2(880f, 220f);
+                var title = Label("text", titleRect, "TOWER POP", 150, Palette.Blocks[0]);
+                title.gameObject.AddComponent<Outline>().effectDistance = new Vector2(6f, -6f);
+            }
             var sub = Label("subtitle", panel, "", 70, Palette.UiBrown);
             sub.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
             sub.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
@@ -277,19 +336,30 @@ namespace TowerPop
             sub.rectTransform.sizeDelta = new Vector2(880f, 120f);
             endPanel = panel;
             endSubtitle = sub;
-            ctaRect = Button(panel, "cta", "PLAY NOW", Palette.Blocks[3], new Vector2(0f, -230f));
+            ctaRect = Button(panel, "cta", "PLAY NOW", UiArt.ButtonOrange, Palette.Blocks[3], new Vector2(0f, -230f));
             ctaButton = ctaRect.GetComponent<Button>();
             root.gameObject.SetActive(false);
             return root.gameObject;
         }
 
-        RectTransform Button(RectTransform parent, string name, string text, Color color, Vector2 pos)
+        RectTransform Button(RectTransform parent, string name, string text, string art, Color color, Vector2 pos)
         {
-            var rect = Panel(name, parent, UiSprites.Rounded, color, new Vector2(0.5f, 0.5f), pos, new Vector2(660f, 180f));
+            var rect = ArtPanel(name, parent, art, UiSprites.Rounded, color, new Vector2(0.5f, 0.5f), pos, new Vector2(660f, 180f));
             rect.gameObject.AddComponent<Button>().targetGraphic = rect.GetComponent<Image>();
             var label = Label("label", rect, text, 84, Color.white);
+            // Çizimli düğmenin altında basılma dudağı var: yazı üst yüzün ortasına.
+            if (UiArt.Load(art) != null) label.rectTransform.offsetMin = new Vector2(0f, ButtonLabelLift);
             label.gameObject.AddComponent<Outline>().effectDistance = new Vector2(3f, -3f);
             return rect;
+        }
+
+        /// Dikeyde genişliğe, yatayda yüksekliğe göre ölçekle: 920 genişlikli paneller dikeyde,
+        /// 980 yükseklikli bitiş kartı yatayda her zaman ekrana sığar.
+        void ApplyOrientation()
+        {
+            lastScreenW = Screen.width;
+            lastScreenH = Screen.height;
+            scaler.matchWidthOrHeight = Screen.width > Screen.height ? 1f : 0f;
         }
 
         void ApplySafeArea()
@@ -313,16 +383,21 @@ namespace TowerPop
 #pragma warning disable 0618
             if (UnityEngine.Object.FindObjectOfType<EventSystem>() != null) return;
 #pragma warning restore 0618
-            var go = new GameObject("EventSystem");
+            var go = Objects.Create("EventSystem");
             go.AddComponent<EventSystem>();
             go.AddComponent<StandaloneInputModule>();
         }
 
         static RectTransform NewRect(string name, Transform parent)
         {
-            var go = new GameObject(name, typeof(RectTransform));
+            var go = Objects.Create(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
-            return (RectTransform)go.transform;
+            var r = (RectTransform)go.transform;
+            // Playworks'te yeni RectTransform'un varsayılan anchor/pivot'u Unity'deki (0.5, 0.5) değil; açıkça ortala.
+            r.anchorMin = new Vector2(0.5f, 0.5f);
+            r.anchorMax = new Vector2(0.5f, 0.5f);
+            r.pivot = new Vector2(0.5f, 0.5f);
+            return r;
         }
 
         static void Stretch(RectTransform r)
@@ -345,6 +420,13 @@ namespace TowerPop
             img.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             img.color = color;
             return r;
+        }
+
+        /// Resources/UI'deki çizim varsa onu (renk dokuda, beyaz tint), yoksa prosedürel yedeği verilen renkle kullanır.
+        static RectTransform ArtPanel(string name, Transform parent, string art, Sprite fallback, Color fallbackColor, Vector2 anchor, Vector2 pos, Vector2 size)
+        {
+            var sprite = UiArt.Load(art);
+            return Panel(name, parent, sprite != null ? sprite : fallback, sprite != null ? Color.white : fallbackColor, anchor, pos, size);
         }
 
         Text Label(string name, Transform parent, string text, int size, Color color)

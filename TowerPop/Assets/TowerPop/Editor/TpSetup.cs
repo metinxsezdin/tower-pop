@@ -32,6 +32,7 @@ namespace TowerPop.EditorTools
             SetShadowmaskMode();
 
             EnsureBaseMaterial();
+            UrpSetup.EnsureUrpSettings();
             AssetDatabase.SaveAssets();
             Debug.Log("[TowerPop] proje ayarlari yazildi.");
         }
@@ -85,10 +86,16 @@ namespace TowerPop.EditorTools
             for (int i = 0; i < QualitySettings.names.Length; i++)
             {
                 QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.shadows = ShadowQuality.All;
+                QualitySettings.shadowResolution = ShadowResolution.Low;
+                QualitySettings.shadowCascades = 0;
+                QualitySettings.shadowProjection = ShadowProjection.StableFit;
+                QualitySettings.shadowNearPlaneOffset = 0f;
+                QualitySettings.shadowDistance = 30f;
                 QualitySettings.shadowmaskMode = ShadowmaskMode.Shadowmask;
             }
             QualitySettings.SetQualityLevel(current, false);
-            Debug.Log("[TowerPop] Shadowmask Mode = Shadowmask (bütün kalite seviyeleri).");
+            Debug.Log("[TowerPop] Shadowmask Mode = Shadowmask, Cascades = 0 (bütün kalite seviyeleri).");
         }
 
         public const string EmissiveMatPath = "Assets/TowerPop/Resources/Materials/BaseEmissive.mat";
@@ -98,19 +105,31 @@ namespace TowerPop.EditorTools
         static void EnsureBaseMaterial()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(BaseMatPath));
+            var litShader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             if (AssetDatabase.LoadAssetAtPath<Material>(BaseMatPath) == null)
             {
-                var mat = new Material(Shader.Find("Standard")) { name = "Base" };
+                var mat = new Material(litShader) { name = "Base" };
                 mat.SetFloat("_Glossiness", 0.6f);
+                mat.SetFloat("_Smoothness", 0.6f);
                 AssetDatabase.CreateAsset(mat, BaseMatPath);
+            }
+            else
+            {
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(BaseMatPath);
+                mat.shader = litShader;
             }
             if (AssetDatabase.LoadAssetAtPath<Material>(EmissiveMatPath) == null)
             {
-                var emissive = new Material(Shader.Find("Standard")) { name = "BaseEmissive" };
+                var emissive = new Material(litShader) { name = "BaseEmissive" };
                 emissive.EnableKeyword("_EMISSION");
                 emissive.SetColor("_EmissionColor", Color.white);
                 emissive.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
                 AssetDatabase.CreateAsset(emissive, EmissiveMatPath);
+            }
+            else
+            {
+                var emissive = AssetDatabase.LoadAssetAtPath<Material>(EmissiveMatPath);
+                emissive.shader = litShader;
             }
         }
     }

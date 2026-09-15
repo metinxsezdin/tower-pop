@@ -158,6 +158,38 @@ Döngü: ışık Hard → tarayıcıda yalnızca SubShader 0 kullanılıyor ve k
 - `luna.json` → `disableRuntimeAnalysisForShaders: true`.
 - `SVC_Luna.asset` → `_includedShaderVariants`: `_usedByLunaBuild`'deki `fileID: 64` / `subShaderIndex: 0` kayıtlarının birebir kopyası, `subShaderIndex: 2` (`PCF_SOFT`) olarak; platform 5 ve 9, `SHADOWS_SINGLE_CASCADE` + `SHADOWS_SPLIT_SPHERES`.
 
+### Export denemesi 14: URP'ye geçiş
+
+Proje URP 17.0.4'e geçti (`UrpSetup`): ana ışık gölgesi ve yumuşak gölge (High) açık, Renderer Feature yok, malzemeler URP/Lit, renk `_BaseColor`. Umbra Soft Shadows kullanılmıyor: Playworks URP çizimini kendi JS motorunda yapıyor ve `script1.js` içinde `rendererFeatures` / `ScriptableRenderPass` / `RenderGraph` / `_MAIN_LIGHT_SHADOWS_SCREEN` hiç geçmiyor. `**/UmbraSoftShadows/` Playworks derlemesinden hariç.
+
+İlk URP build'i açıldı ve renkler doğru, ama hiç gölge yok.
+
+| Kanıt | Değer |
+|---|---|
+| Motorun gölge koşulu | `device.webgl2 && urpAsset.SupportsMainLightShadows && enableRealtimeShadows && quality.shadows > 0`; anahtar kelimeler için ek olarak `ShadowCascadeCount != 0` |
+| `graphicsConstraint: 24` | WebGL2 bağlamı önce deneniyor; sebep WebGL1 değil |
+| `luna.json` kod Runtime Analysis listesi | 13 URP girişi `excluded: true`: `Luna.Unity.DTO.UnityEngine.Assets.UniversalRenderPipelineAsset`, `ScriptableRendererData`, `UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset`, `ShadowQuality`, `ShadowResolution`, `ShadowCascadesOption`, `universalRenderPipelineAsset#get` ve diğerleri |
+| Motor varsayılanları (asset yüklenmezse) | `SupportsMainLightShadows=false`, `SupportsSoftShadows=false`, `ShadowCascadeCount=0` |
+
+Sebep: liste Built-in döneminde kaydedildi. URP sınıfları o zaman hiç kullanılmadığı için stripping'e takıldılar; yüklenemedikleri için de hiçbir zaman "kullanıldı" diye kaydedilemiyorlar. Çözüm: bu girişler `excluded: false` yapıldı; doğrulama build'i için `disableRuntimeAnalysisForCode` ve `disableRuntimeAnalysisForShaders` `true`. Playworks penceresinin bu bayrakları build sonrası geri yazdığı görüldü; build öncesi kontrol edilmeli.
+
+### Export denemesi 15: runtime'da oluşturulan nesneler gölge vermiyor (layerMask)
+
+URP sınıfları stripping'den çıkarıldıktan sonra da gölge yoktu. Önizlemede motor canlı incelendi (`pc.Application.getApplication()`):
+
+| Kanıt | Değer |
+|---|---|
+| `urpAsset` | `SupportsMainLightShadows`, `SupportsSoftShadows` true, `ShadowCascadeCount` 1, `SoftShadowQualityValue` 3 |
+| Renderer | `isUrp` true, `webgl2` true, `settings.shadowsEnabled` true |
+| Işık | Directional, `shadowsMode` 2, `castShadows` true, `cullingMask` -1 |
+| `renderShadowMap` / `shadowRenderer.render` | her karede çağrılıyor (169 mesh örneği), sonuç üretiyor |
+| URP/Lit varyantları | ForwardLit'te `_MAIN_LIGHT_SHADOWS`, `_SHADOWS_SOFT` dahil 70 varyant; ShadowCaster pass'ı var |
+| Mesh örnekleri | 169 örnekten 167'sinde `layerMask: 0`; yalnızca sahnedeki `Playworks_Shader_Keep1/2`'de 1 |
+
+Sebep: Playworks motorunda düğüm `_cullingLayer=0, layerMask=0` ile oluşuyor. `layerMask` yalnızca `set cullingLayer(e){ this.layerMask = 1<<e }` ile doluyor. Sahneden yüklenen nesnelerde deserializer bu setter'ı çağırıyor, `new GameObject` ile runtime'da oluşturulanlarda çağrılmıyor. Gölge vereni seçen kod `(_shaderDefs & CAST_SHADOWS) && (light.cullingMask & layerMask) != 0` koşuluna bakıyor; `-1 & 0 = 0` olduğu için bütün oyun nesneleri gölge haritasının dışında kalıyordu. Gölge haritası çiziliyor ama boş kalıyor, hata da çıkmıyor.
+
+Canlı doğrulama: önizlemede `layerMask` değeri 0 olan 712 düğüme `cullingLayer` yeniden atandı. `layerMask` 0 olan mesh kalmadı ve gölgeler ekranda göründü. Playworks'te `GameObject.layer` setter'ı koşulsuz (`this.lNa$.cullingLayer = t`); yani C#'ta `gameObject.layer = 0` atamak yetiyor.
+
 Sonraki adım: editörü açıp aynı ayarlarla Develop build'i yeniden al; yukarıdaki "Son export" tablosunu sonuçlarla doldur.
 
 ### Play mode kontrol listesi (kullanıcı)

@@ -17,6 +17,9 @@ namespace TowerPop
         const float GapDegrees = 1.0f;
         const float GapY = 0.035f;
         const int BevelSteps = 2;
+        /// Yay ekseninde (u) düz bölümün parça sayısı. Büküm köşe başına uygulanıyor; ara köşe
+        /// olmazsa dış yüz kiriş olur ve kule tepeden sekizgen görünür.
+        const int ArcSegments = 8;
 
         /// Dış yüzün fiziksel en/boy oranı (bükülmüş genişlik / yükseklik), atlas
         /// hücrelerini bu yüze göre sıkıştırmak için (bkz. TpArt.Generate).
@@ -45,7 +48,7 @@ namespace TowerPop
             float halfAngle = (TowerGeometry.ColumnDegrees - GapDegrees) * 0.5f * Mathf.Deg2Rad;
             var e = new Vector3(halfAngle * mid, (TowerGeometry.RingHeight - GapY) * 0.5f, (TowerGeometry.OuterRadius - TowerGeometry.InnerRadius) * 0.5f);
             float r = Mathf.Min(Bevel, Mathf.Min(e.x, Mathf.Min(e.y, e.z)) * 0.9f);
-            float[][] samples = { Samples(e.x, r), Samples(e.y, r), Samples(e.z, r) };
+            float[][] samples = { Samples(e.x, r, ArcSegments), Samples(e.y, r, 1), Samples(e.z, r, 1) };
 
             var verts = new List<Vector3>(216);
             var norms = new List<Vector3>(216);
@@ -105,16 +108,19 @@ namespace TowerPop
             return mesh;
         }
 
-        /// Eksen boyunca örnekler: iki uçta çeyrek daire pahı, ortası düz.
-        static float[] Samples(float half, float r)
+        /// Eksen boyunca örnekler: iki uçta çeyrek daire pahı, ortası `middleSegments` parçaya bölünmüş düz bölüm.
+        static float[] Samples(float half, float r, int middleSegments)
         {
-            var list = new float[2 * (BevelSteps + 1)];
+            int inner = middleSegments - 1;
+            var list = new float[2 * (BevelSteps + 1) + inner];
             for (int k = 0; k <= BevelSteps; k++)
             {
                 float phi = k * 90f / BevelSteps * Mathf.Deg2Rad;
                 list[k] = -(half - r) - r * Mathf.Cos(phi);
-                list[BevelSteps + 1 + k] = (half - r) + r * Mathf.Sin(phi);
+                list[BevelSteps + 1 + inner + k] = (half - r) + r * Mathf.Sin(phi);
             }
+            for (int k = 1; k <= inner; k++)
+                list[BevelSteps + k] = Mathf.Lerp(-(half - r), half - r, (float)k / middleSegments);
             return list;
         }
 

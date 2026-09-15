@@ -29,21 +29,21 @@ namespace TowerPop
 
         public static BlockView Create(Transform parent, Material mat)
         {
-            var go = new GameObject("block");
+            var go = Objects.Create("block");
             go.transform.SetParent(parent, false);
             var view = go.AddComponent<BlockView>();
 
-            view.pivot = new GameObject("pivot").transform;
+            view.pivot = Objects.Create("pivot").transform;
             view.pivot.SetParent(go.transform, false);
             view.pivot.localPosition = new Vector3(0f, 0f, TowerGeometry.MidRadius);
 
-            var meshGo = new GameObject("mesh");
+            var meshGo = Objects.Create("mesh");
             meshGo.transform.SetParent(view.pivot, false);
             meshGo.transform.localPosition = new Vector3(0f, 0f, -TowerGeometry.MidRadius);
             view.filter = meshGo.AddComponent<MeshFilter>();
             view.meshRenderer = meshGo.AddComponent<MeshRenderer>();
             view.meshRenderer.sharedMaterial = mat;
-            view.meshRenderer.shadowCastingMode = ShadowCastingMode.On;
+            view.meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; 
             view.meshRenderer.receiveShadows = true;
             return view;
         }
@@ -116,7 +116,7 @@ namespace TowerPop
             Color c = Palette.Block(ColorId) * dim;
             c = Color.Lerp(c, Color.white, flash);
             c.a = 1f;
-            props.SetColor("_Color", c);
+            props.SetColor("_BaseColor", c); // URP/Lit rengi _BaseColor'dan okur.
             meshRenderer.SetPropertyBlock(props);
         }
     }

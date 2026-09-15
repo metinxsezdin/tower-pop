@@ -27,11 +27,11 @@ namespace TowerPop
         public FxPool(Transform parent, Mesh mesh, Material mat, int capacity)
         {
             pieces = new List<Piece>(capacity);
-            var root = new GameObject("fx").transform;
+            var root = Objects.Create("fx").transform;
             root.SetParent(parent, false);
             for (int i = 0; i < capacity; i++)
             {
-                var go = new GameObject("p");
+                var go = Objects.Create("p");
                 go.transform.SetParent(root, false);
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var r = go.AddComponent<MeshRenderer>();
@@ -60,7 +60,7 @@ namespace TowerPop
             p.T.position = pos;
             p.T.rotation = Random.rotation;
             p.T.localScale = scale;
-            props.SetColor("_Color", color);
+            props.SetColor("_BaseColor", color); // Mats malzemeleri URP/Lit.
             p.R.SetPropertyBlock(props);
             p.T.gameObject.SetActive(true);
             AliveCount++;

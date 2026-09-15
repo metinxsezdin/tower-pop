@@ -17,16 +17,28 @@ namespace TowerPop
     /// Robot animasyonu yalnızca ModelSlot parça adlarını kullanır.
     public sealed class RobotRig
     {
-        const float FrontZ = -0.35f;
+        /// Kule göbeğindeki platformun ortası (WorldBuilder.AttachTower).
+        public const float FrontZ = 0f;
+        /// Ünlem balonu kuyruk ucunun robot köküne göre yeri: kafanın sağ üst köşesi (Hud balonu kuyruk ucundan asar).
+        static readonly Vector3 ExclaimOffset = new Vector3(0.24f, 0.9f, 0f) * Placeholders.RobotHeight;
+
+        const float BlendSeconds = 0.25f;
 
         readonly ModelSlot slot;
-        readonly Transform head, armL, armR, exclaim;
+        readonly Transform head, armL, armR;
+        /// Rigli robotta (Mixamo) klipleri Animator oynatır; yoksa parçalar koddan döndürülür.
+        readonly Animator animator;
+        string playing;
         float time;
         float hopOffset;
         Tw hopTween;
         bool scripted;
 
         public Mood Mood { get; private set; }
+        /// Panikte robotun üstünde ünlem balonu (Hud ekran uzayında çizer).
+        public bool Exclaiming { get; private set; }
+        public float ExclaimPulse { get; private set; }
+        public Vector3 ExclaimWorld { get { return slot.transform.TransformPoint(ExclaimOffset); } }
 
         public RobotRig(ModelSlot robot)
         {
@@ -34,20 +46,21 @@ namespace TowerPop
             head = robot.Part("head");
             armL = robot.Part("arm_l");
             armR = robot.Part("arm_r");
-            exclaim = BuildExclaim(robot.transform);
-            exclaim.gameObject.SetActive(false);
+            animator = robot.GetComponentInChildren<Animator>();
+            ExclaimPulse = 1f;
         }
 
-        static Transform BuildExclaim(Transform parent)
+        /// Durum adları TpRobotAnimSetup'taki klip adlarıyla aynı.
+        void PlayState(string state)
         {
-            var root = Placeholders.Node(parent, "fx_exclaim", new Vector3(0.32f, 1.05f, 0f), Vector3.zero);
-            var bubbleMesh = ProcMesh.Sphere(0.5f, 14, 10);
-            var boxMesh = ProcMesh.Box(Vector3.one);
-            var red = Mats.Solid(Palette.DangerHigh, 0.5f);
-            Placeholders.Part(root, "bubble", bubbleMesh, Mats.Solid(Color.white, 0.4f), Vector3.zero, new Vector3(0.3f, 0.3f, 0.12f), Vector3.zero);
-            Placeholders.Part(root, "bar", boxMesh, red, new Vector3(0f, 0.035f, -0.07f), new Vector3(0.045f, 0.12f, 0.02f), Vector3.zero);
-            Placeholders.Part(root, "dot", boxMesh, red, new Vector3(0f, -0.075f, -0.07f), new Vector3(0.045f, 0.045f, 0.02f), Vector3.zero);
-            return root;
+            if (animator == null || playing == state) return;
+            playing = state;
+#if UNITY_LUNA
+            // Playworks'te Animator.CrossFade stub (hiçbir şey yapmaz); Play gerçek.
+            animator.Play(state);
+#else
+            animator.CrossFade(state, BlendSeconds);
+#endif
         }
 
         public void Tick(float dt, float topLocalY, float danger)
@@ -69,13 +82,20 @@ namespace TowerPop
                     arm = 140f; armWave = Mathf.Sin(time * 18f) * 20f; bob = Mathf.Abs(Mathf.Sin(time * 14f)) * 0.06f; look = -25f;
                     break;
             }
-            armL.localEulerAngles = new Vector3(0f, 0f, -(arm + armWave));
-            armR.localEulerAngles = new Vector3(0f, 0f, arm - armWave);
-            head.localEulerAngles = new Vector3(look, 0f, Mathf.Sin(time * 5f) * (Mood == Mood.Panic ? 8f : 2f));
+            if (animator != null)
+            {
+                PlayState(Mood == Mood.Calm ? "idle" : Mood == Mood.Worried ? "worried" : "panic");
+                bob = 0f; // klip kendi hareketini taşıyor
+            }
+            else
+            {
+                armL.localEulerAngles = new Vector3(0f, 0f, -(arm + armWave));
+                armR.localEulerAngles = new Vector3(0f, 0f, arm - armWave);
+                head.localEulerAngles = new Vector3(look, 0f, Mathf.Sin(time * 5f) * (Mood == Mood.Panic ? 8f : 2f));
+            }
 
-            bool panic = Mood == Mood.Panic;
-            if (exclaim.gameObject.activeSelf != panic) exclaim.gameObject.SetActive(panic);
-            if (panic) exclaim.localScale = Vector3.one * (1f + Mathf.Abs(Mathf.Sin(time * 10f)) * 0.2f);
+            Exclaiming = Mood == Mood.Panic;
+            ExclaimPulse = 1f + Mathf.Abs(Mathf.Sin(time * 10f)) * 0.2f;
 
             slot.transform.localPosition = new Vector3(0f, topLocalY + bob + hopOffset, FrontZ);
             slot.transform.localRotation = Quaternion.identity;
@@ -91,17 +111,23 @@ namespace TowerPop
         public void Celebrate()
         {
             scripted = true;
-            exclaim.gameObject.SetActive(false);
+            Exclaiming = false;
             var t = slot.transform;
             Vector3 basePos = t.localPosition;
-            armL.localEulerAngles = new Vector3(0f, 0f, -160f);
-            armR.localEulerAngles = new Vector3(0f, 0f, 160f);
-            head.localEulerAngles = Vector3.zero;
+            bool animated = animator != null;
+            if (animated) PlayState("celebrate");
+            else
+            {
+                armL.localEulerAngles = new Vector3(0f, 0f, -160f);
+                armR.localEulerAngles = new Vector3(0f, 0f, 160f);
+                head.localEulerAngles = Vector3.zero;
+            }
             Tween.Run(1.6f, k =>
             {
                 float jumps = Mathf.Abs(Mathf.Sin(k * Mathf.PI * 3f));
                 t.localPosition = basePos + Vector3.up * jumps * 0.45f;
-                t.localRotation = Quaternion.Euler(0f, k * 360f, 0f);
+                // Kutlama klibi kameraya dönük kalsın; parça robotunda eski tur dönüşü.
+                if (!animated) t.localRotation = Quaternion.Euler(0f, k * 360f, 0f);
             }, null, Ease.Linear);
         }
 
@@ -109,7 +135,8 @@ namespace TowerPop
         public void Launch(Vector3 worldTarget, float duration)
         {
             scripted = true;
-            exclaim.gameObject.SetActive(false);
+            Exclaiming = false;
+            PlayState("panic");
             var t = slot.transform;
             t.SetParent(t.parent != null && t.parent.parent != null ? t.parent.parent : null, true);
             Vector3 from = t.position;
@@ -120,31 +147,6 @@ namespace TowerPop
                 t.position = p;
                 t.rotation = Quaternion.Euler(k * 540f, 0f, k * 200f);
             }, null, Ease.Linear);
-        }
-    }
-
-    public sealed class LampRig
-    {
-        readonly Transform shade;
-        float time;
-        float bonk;
-
-        public LampRig(ModelSlot lamp)
-        {
-            shade = lamp.Part("shade");
-        }
-
-        public void Tick(float dt, float danger)
-        {
-            time += dt;
-            bonk = Mathf.MoveTowards(bonk, 0f, dt * 18f);
-            float amp = Mathf.Lerp(2f, 14f, danger * danger) + bonk;
-            shade.localEulerAngles = new Vector3(Mathf.Cos(time * 1.9f) * amp * 0.5f, 0f, Mathf.Sin(time * 2.4f) * amp);
-        }
-
-        public void Bonk()
-        {
-            bonk = 30f;
         }
     }
 

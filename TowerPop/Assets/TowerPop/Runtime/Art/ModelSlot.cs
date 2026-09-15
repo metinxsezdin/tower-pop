@@ -12,10 +12,10 @@ namespace TowerPop
 
         public static ModelSlot Create(string name, Transform parent)
         {
-            var go = new GameObject(name);
+            var go = Objects.Create(name);
             if (parent != null) go.transform.SetParent(parent, false);
             var slot = go.AddComponent<ModelSlot>();
-            slot.Content = new GameObject("content").transform;
+            slot.Content = Objects.Create("content").transform;
             slot.Content.SetParent(go.transform, false);
             return slot;
         }

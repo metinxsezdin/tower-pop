@@ -61,15 +61,18 @@ namespace TowerPop.EditorTools
 
             var normal = AssetDatabase.LoadAssetAtPath<Texture2D>(AtlasPath);
             var mat = AssetDatabase.LoadAssetAtPath<Material>(BlockMatPath);
+            var litShader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             if (mat == null)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(BlockMatPath));
-                mat = new Material(Shader.Find("Standard")) { name = "Block" };
+                mat = new Material(litShader) { name = "Block" };
                 AssetDatabase.CreateAsset(mat, BlockMatPath);
             }
+            mat.shader = litShader;
             mat.SetTexture("_BumpMap", normal);
             mat.SetFloat("_BumpScale", 1f);
             mat.SetFloat("_Glossiness", 0.72f);
+            mat.SetFloat("_Smoothness", 0.72f);
             mat.EnableKeyword("_NORMALMAP");
             EditorUtility.SetDirty(mat);
             AssetDatabase.SaveAssets();

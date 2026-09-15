@@ -53,15 +53,18 @@ namespace TowerPop
                 case EventKind.Swapped:
                     AddSquash(view.At(e.Col, e.Row), 1f);
                     AddSquash(view.At(e.Col2, e.Row2), 1f);
+                    Sfx.Play(Sfx.Swap, 0.6f, Sfx.Vary(1f, 0.05f));
                     break;
                 case EventKind.Rejected:
                     Shake(0.05f);
+                    Sfx.Play(Sfx.Reject, 0.7f);
                     break;
                 case EventKind.Shifted:
                     if (e.Row2 < view.Board.PlayableRows) AddSquash(view.At(e.Col, e.Row), 0.35f);
                     break;
                 case EventKind.RowEmerged:
                     for (int c = 0; c < Board.Cols; c++) AddFlash(view.At(c, e.Row));
+                    Sfx.Play(Sfx.RowUp, 0.45f, Sfx.Vary(1f, 0.04f));
                     break;
                 case EventKind.SpecialFired:
                     if (e.Special == Special.Blade)
@@ -71,11 +74,13 @@ namespace TowerPop
                                 sparks.Spawn(view.CellWorld(c, e.Row), UnityEngine.Random.insideUnitSphere * 2.5f, Vector3.zero, Palette.Block(e.Color), 0.35f, Vector3.one * 0.16f);
                         Shake(0.25f);
                         Hitstop(0.06f);
+                        Sfx.Play(Sfx.Blade, 0.8f, Sfx.Vary(1f, 0.04f));
                     }
                     else
                     {
                         Burst(pos, 40, 7f);
                         Shake(0.4f);
+                        Sfx.Play(Sfx.Bomb, 0.9f, Sfx.Vary(1f, 0.04f));
                         Hitstop(0.08f);
                     }
                     break;
@@ -85,6 +90,8 @@ namespace TowerPop
         void OnPop(int count, int chain, Vector3 pos)
         {
             Burst(pos, Mathf.Min(60, count * 6), 4.5f + chain);
+            // Zincir ilerledikçe pop tonu yükselir.
+            Sfx.Play(Sfx.Pop, 0.8f, Sfx.Vary(Mathf.Min(1.7f, 1f + 0.1f * (chain - 1)), 0.04f));
             Shake(Mathf.Min(0.5f, 0.06f + 0.03f * count * chain));
             if (chain >= 2 || count >= 4) Hitstop(0.05f);
             if (Scored != null) Scored(count, chain, pos);
@@ -197,6 +204,15 @@ namespace TowerPop
                 outward.y = 0f;
                 var vel = outward.normalized * UnityEngine.Random.Range(2.5f, 5.5f) + Vector3.up * UnityEngine.Random.Range(3f, 7f);
                 debris.Add(new Debris { T = b.transform, Vel = vel, Spin = UnityEngine.Random.insideUnitSphere * 400f });
+            }
+
+            // Robotun durduğu disk (WorldBuilder.AttachTower) de kuleyle birlikte düşer.
+            var platform = view.transform.Find(WorldBuilder.PlatformName);
+            if (platform != null)
+            {
+                platform.SetParent(world.Root, true);
+                var vel = new Vector3(UnityEngine.Random.Range(-1.5f, 1.5f), UnityEngine.Random.Range(2f, 4f), UnityEngine.Random.Range(-2.5f, -1f));
+                debris.Add(new Debris { T = platform, Vel = vel, Spin = new Vector3(UnityEngine.Random.Range(150f, 300f), 0f, UnityEngine.Random.Range(-200f, 200f)) });
             }
         }
     }

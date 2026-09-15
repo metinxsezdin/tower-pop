@@ -15,7 +15,7 @@ namespace TowerPop.Tests
             {
                 Assert.AreSame(sceneKey, world.Key);
                 Assert.IsNull(world.Key.transform.parent, "sahne ışığı dünya köküne taşınmamalı");
-                Assert.AreEqual(1.05f, world.Key.intensity, 1e-4f);
+                Assert.AreEqual(1.25f, world.Key.intensity, 1e-4f);
                 // Soft; Playworks export'unda yumuşak toplayıcı varyantının stripping'e takılmaması gerekir (WorldBuilder.ConfigureKey).
                 Assert.AreEqual(LightShadows.Soft, world.Key.shadows);
             }

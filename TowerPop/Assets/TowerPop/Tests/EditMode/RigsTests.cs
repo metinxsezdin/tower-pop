@@ -37,11 +37,11 @@ namespace TowerPop.Tests
             float top = TowerGeometry.TopLocalY(7f);
             rig.Tick(0.016f, top, 0.1f);
             Assert.AreEqual(top, world.Robot.transform.localPosition.y, 0.03f);
-            Assert.IsFalse(world.Robot.transform.Find("fx_exclaim").gameObject.activeSelf);
+            Assert.IsFalse(rig.Exclaiming);
 
             rig.Tick(0.016f, top, 0.95f);
             Assert.AreEqual(Mood.Panic, rig.Mood);
-            Assert.IsTrue(world.Robot.transform.Find("fx_exclaim").gameObject.activeSelf);
+            Assert.IsTrue(rig.Exclaiming);
             Assert.Greater(Mathf.Abs(Mathf.DeltaAngle(0f, world.Robot.Part("arm_l").localEulerAngles.z)), 100f);
         }
 

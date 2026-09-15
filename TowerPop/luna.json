@@ -1,8 +1,8 @@
 {
     "version": "7.2.0",
     "projectId": "93a0f7e7fee15154e910cab844e93f80",
-    "applicationID": 0,
-    "creativeName": "",
+    "applicationID": 42724,
+    "creativeName": "Tower_1",
     "pgServer": "EU",
     "window": {
         "‐⁘": true
@@ -13,6 +13,8 @@
             "excludes": [
                 "**/Editor/",
                 "**/TowerPop/Tests/",
+                "**/UmbraSoftShadows/",
+                "**/UmbraSoftShadows/",
                 "**/Luna/RuntimeScripts/",
                 "**/FacebookSDK/",
                 "**/googleads**/",
@@ -131,7 +133,44 @@
                 "Assets/TowerPop/Resources/Materials/BaseEmissive.mat",
                 "Assets/TowerPop/Resources/Materials/Block.mat",
                 "Assets/TowerPop/Resources/Textures/symbols_n.png",
-                "Assets/TowerPop/Resources/Fonts/Fredoka-Bold.ttf"
+                "Assets/TowerPop/Resources/Fonts/Fredoka-Bold.ttf",
+                "Assets/TowerPop/Resources/Models/ChestBody.asset",
+                "Assets/TowerPop/Resources/Models/ChestLid.asset",
+                "Assets/TowerPop/Resources/Materials/Chest.mat",
+                "Assets/TowerPop/Resources/Textures/chest_basecolor.jpg",
+                "Assets/TowerPop/Resources/Models/RobotBody.asset",
+                "Assets/TowerPop/Resources/Models/RobotHead.asset",
+                "Assets/TowerPop/Resources/Models/RobotArmL.asset",
+                "Assets/TowerPop/Resources/Models/RobotArmR.asset",
+                "Assets/TowerPop/Resources/Materials/Robot.mat",
+                "Assets/TowerPop/Resources/Textures/robot_basecolor.jpg",
+                "Assets/TowerPop/Resources/Models/RobotRigged.prefab",
+                "Assets/TowerPop/Resources/Hud/ui_pill.png",
+                "Assets/TowerPop/Resources/Hud/ui_level_chip.png",
+                "Assets/TowerPop/Resources/Hud/ui_bar_frame.png",
+                "Assets/TowerPop/Resources/Hud/ui_bar_fill.png",
+                "Assets/TowerPop/Resources/Hud/ui_banner.png",
+                "Assets/TowerPop/Resources/Hud/ui_button_green.png",
+                "Assets/TowerPop/Resources/Hud/ui_button_orange.png",
+                "Assets/TowerPop/Resources/Hud/ui_endcard.png",
+                "Assets/TowerPop/Resources/Hud/ui_hand.png",
+                "Assets/TowerPop/Resources/Hud/ui_arrow.png",
+                "Assets/TowerPop/Resources/Hud/ui_logo.png",
+                "Assets/TowerPop/Resources/Hud/ui_exclaim.png",
+                "Assets/TowerPop/Resources/Sfx/sfx_swap.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_reject.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_pop.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_combo.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_bomb.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_blade.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_row_up.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_uh_oh.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_tick.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_win.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_chest_close.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_collapse.wav",
+                "Assets/TowerPop/Resources/Sfx/sfx_lose.wav",
+                "Assets/TowerPop/Resources/Sfx/music_loop.wav"
             ]
         },
         "scenes": [
@@ -173,8 +212,8 @@
         "unusedModules": [
             {
                 "name": "physics3d",
-                "excluded": true,
-                "forceIncluded": false
+                "excluded": false,
+                "forceIncluded": true
             },
             {
                 "name": "physics2d",
@@ -193,16 +232,16 @@
             },
             {
                 "name": "prefabs",
-                "excluded": true,
-                "forceIncluded": false
+                "excluded": false,
+                "forceIncluded": true
             },
             {
                 "name": "mecanim-wasm",
-                "excluded": true,
-                "forceIncluded": false
+                "excluded": false,
+                "forceIncluded": true
             }
         ],
-        "disableRuntimeAnalysisForCode": false,
+        "disableRuntimeAnalysisForCode": true,
         "disableRuntimeAnalysisForShaders": true,
         "useShadersCache": true,
         "usePreservativeDynamicBatching": true,
@@ -1501,18 +1540,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEditor.Animations.AnimatorControllerLayer",
-                "excluded": true
-            },
-            {
-                "name": "UnityEditor.Animations.AnimatorState",
-                "excluded": true
-            },
-            {
-                "name": "UnityEditor.Animations.AnimatorStateMachine",
-                "excluded": true
-            },
-            {
                 "name": "UnityEditor.Animations.AnimatorTransitionBase",
                 "excluded": true
             },
@@ -1533,27 +1560,7 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.Animator.MotionSet",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Animator.ParameterState",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.AnimatorClipInfo",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.AnimatorControllerParameter",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Animators.StateMachine",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.AnimatorStateInfo",
                 "excluded": true
             },
             {
@@ -1749,10 +1756,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.Physics",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.Physics2D",
                 "excluded": true
             },
@@ -1806,10 +1809,6 @@
             },
             {
                 "name": "UnityEngine.RenderBuffer",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Rendering.GraphicsSettings",
                 "excluded": true
             },
             {
@@ -2045,10 +2044,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.RuntimeAnimatorController",
-                "excluded": true
-            },
-            {
                 "name": "UnityEditor.Animations.AnimatorStateTransition",
                 "excluded": true
             },
@@ -2057,15 +2052,7 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.Motion",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.Audio.AudioMixer",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.AnimatorStateInfo.NoStateInfo",
                 "excluded": true
             },
             {
@@ -2185,14 +2172,6 @@
                 "excluded": true
             },
             {
-                "name": "Luna.Unity.DTO.UnityEngine.Assets.ScriptableRendererData",
-                "excluded": true
-            },
-            {
-                "name": "Luna.Unity.DTO.UnityEngine.Assets.UniversalRenderPipelineAsset",
-                "excluded": true
-            },
-            {
                 "name": "Luna.Unity.DTO.UnityEngine.Components.Collider2D",
                 "excluded": true
             },
@@ -2225,10 +2204,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEditor.Animations.AnimatorController",
-                "excluded": true
-            },
-            {
                 "name": "UnityEditor.Animations.BlendTree",
                 "excluded": true
             },
@@ -2238,10 +2213,6 @@
             },
             {
                 "name": "UnityEngine.Analytics.Analytics",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.AnimationClip",
                 "excluded": true
             },
             {
@@ -2286,10 +2257,6 @@
             },
             {
                 "name": "UnityEngine.Rendering.CommandBuffer",
-                "excluded": true
-            },
-            {
-                "name": "UnityEngine.Rendering.RenderPipelineAsset",
                 "excluded": true
             },
             {
@@ -2429,10 +2396,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.SkinnedMeshRenderer",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.AI.NavMeshAgent",
                 "excluded": true
             },
@@ -2442,35 +2405,35 @@
             },
             {
                 "name": "AdFormat",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AdGender",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AdHorizontalPosition",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AdMockupStyle",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AdMonth",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AdOrientation",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AdSize",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AdVerticalPosition",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "AppsFlyerSDK.DeepLinkError",
@@ -2654,7 +2617,7 @@
             },
             {
                 "name": "IronSourceBannerPosition",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.Attributes.SkipStaticDeserializerAttribute",
@@ -2682,7 +2645,7 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.AnimatorControllerLayer",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.AnimatorControllerParameter",
@@ -2690,11 +2653,11 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.AnimatorState",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.AnimatorStateMachine",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.AnimatorTransitionBase",
@@ -2706,7 +2669,7 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.UnsupportedAnimatorFeatures",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animations.BlendTreeType",
@@ -2802,7 +2765,7 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.SoftShadowQuality",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Audio.AudioMixerSnapshot.Parameter",
@@ -2902,7 +2865,7 @@
             },
             {
                 "name": "NotificationsPermissionResponse",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Playcanvas.IAttributes",
@@ -2922,7 +2885,7 @@
             },
             {
                 "name": "SelectionBase",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Sirenix.OdinInspector.ButtonSizes",
@@ -3238,11 +3201,11 @@
             },
             {
                 "name": "TournamentScoreFormat",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TournamentSortOrder",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Unity.Collections.Allocator",
@@ -3390,7 +3353,7 @@
             },
             {
                 "name": "UnityEditor.Animations.AnimatorLayerBlendingMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEditor.Animations.AnimatorUpdateMode",
@@ -3562,7 +3525,7 @@
             },
             {
                 "name": "UnityEngine.AnimatorUpdateMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.AnisotropicFiltering",
@@ -4954,11 +4917,11 @@
             },
             {
                 "name": "UnityEngine.Rendering.Universal.CameraRenderType",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.SoftShadowQuality",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.UVChannelFlags",
@@ -5014,7 +4977,7 @@
             },
             {
                 "name": "UnityEngine.RigidbodyConstraints",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.RigidbodyConstraints2D",
@@ -5022,7 +4985,7 @@
             },
             {
                 "name": "UnityEngine.RigidbodyInterpolation",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.RigidbodyInterpolation2D",
@@ -5906,7 +5869,7 @@
             },
             {
                 "name": "UnityEngine.WrapMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.WSA.Folder",
@@ -6066,15 +6029,15 @@
             },
             {
                 "name": "UniWebViewContentInsetAdjustmentBehavior",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UniWebViewToolbarPosition",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UniWebViewTransitionEdge",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "YandexMobileAds.Base.AdPosition",
@@ -6098,7 +6061,7 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.AnimatorController",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Animation.Mecanim.AnimatorOverrideController",
@@ -6150,7 +6113,7 @@
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.RenderPipelineAsset",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "Luna.Unity.DTO.UnityEngine.Assets.SpriteAtlas",
@@ -6358,7 +6321,7 @@
             },
             {
                 "name": "DummyScript",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Tools.DummyScript",
@@ -6717,48 +6680,44 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.Rendering.Universal.ColorGradingMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.DefaultMaterialType",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.Downsampling",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.LightRenderingMode",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.MsaaQuality",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.RendererType",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.ShaderVariantLogLevel",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.ShadowCascadesOption",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.ShadowQuality",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.Rendering.Universal.ShadowResolution",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TMPro.CaretInfo",
@@ -8226,7 +8185,7 @@
             },
             {
                 "name": "IAmAnEmptyScriptJustToMakeCodelessProjectsCompileProperty",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "TowerPop.Gesture.TouchStart",
@@ -8330,6 +8289,18 @@
             },
             {
                 "name": "Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver",
+                "excluded": true
+            },
+            {
+                "name": "TowerPop.Logic.TowerPopInfo",
+                "excluded": true
+            },
+            {
+                "name": "TowerPop.SpikeProbe",
+                "excluded": true
+            },
+            {
+                "name": "TowerPop.RobotModelInfo",
                 "excluded": true
             }
         ],
@@ -16006,7 +15977,7 @@
                     },
                     {
                         "name": "GetLayerValueFromID",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetLayerIDFromValue",
@@ -17028,7 +16999,7 @@
                     },
                     {
                         "name": "shader#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "passCount#get",
@@ -17076,7 +17047,7 @@
                     },
                     {
                         "name": "$ctor2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CopyPropertiesFromMaterial",
@@ -17428,7 +17399,7 @@
                     },
                     {
                         "name": "localScale#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "localScale#set",
@@ -17456,7 +17427,7 @@
                     },
                     {
                         "name": "localRotation#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "localRotation#set",
@@ -17480,7 +17451,7 @@
                     },
                     {
                         "name": "right#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "right#set",
@@ -18068,7 +18039,7 @@
                     },
                     {
                         "name": "farClipPlane#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "farClipPlane#set",
@@ -18300,7 +18271,7 @@
                     },
                     {
                         "name": "GetUniversalAdditionalCameraData",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -18412,7 +18383,7 @@
                     },
                     {
                         "name": "GetUniversalAdditionalLightData",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -18566,7 +18537,7 @@
                     },
                     {
                         "name": "lightProbeUsage#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "reflectionProbeUsage#get",
@@ -18574,7 +18545,7 @@
                     },
                     {
                         "name": "reflectionProbeUsage#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -19152,11 +19123,11 @@
                     },
                     {
                         "name": "referencePixelsPerUnit#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "referencePixelsPerUnit#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sortingOrder#get",
@@ -19216,11 +19187,11 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDestroy",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -22680,7 +22651,7 @@
                     },
                     {
                         "name": "renderType#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "renderType#set",
@@ -22696,11 +22667,11 @@
                     },
                     {
                         "name": "cameraStack#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -22714,7 +22685,7 @@
                     },
                     {
                         "name": "usePipelineSettings#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "usePipelineSettings#set",
@@ -22766,7 +22737,7 @@
                     },
                     {
                         "name": "softShadowQuality#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "softShadowQuality#set",
@@ -26054,7 +26025,7 @@
                     },
                     {
                         "name": "Kill",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Start",
@@ -26151,6 +26122,14 @@
                     {
                         "name": "OnState",
                         "excluded": false
+                    },
+                    {
+                        "name": "OnRotated",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateRotateHint",
+                        "excluded": false
                     }
                 ]
             },
@@ -26176,7 +26155,7 @@
                     },
                     {
                         "name": "AcceptRetry",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Go",
@@ -26203,6 +26182,10 @@
                     {
                         "name": "Emissive",
                         "excluded": false
+                    },
+                    {
+                        "name": "BlobShadow#get",
+                        "excluded": false
                     }
                 ]
             },
@@ -26216,6 +26199,14 @@
                     },
                     {
                         "name": "Block",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Saturate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SaturateAll",
                         "excluded": false
                     }
                 ]
@@ -26241,10 +26232,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "Shade#get",
-                        "excluded": false
-                    },
-                    {
                         "name": "init",
                         "excluded": false
                     },
@@ -26262,10 +26249,6 @@
                     },
                     {
                         "name": "Chest",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Lamp",
                         "excluded": false
                     },
                     {
@@ -26290,6 +26273,10 @@
                     },
                     {
                         "name": "Window",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BlobShadowMesh#get",
                         "excluded": false
                     }
                 ]
@@ -26790,7 +26777,7 @@
                     },
                     {
                         "name": "vertices#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "uv#get",
@@ -26798,7 +26785,7 @@
                     },
                     {
                         "name": "uv#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "uv2#get",
@@ -26830,7 +26817,7 @@
                     },
                     {
                         "name": "normals#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "tangents#get",
@@ -26854,7 +26841,7 @@
                     },
                     {
                         "name": "colors32#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "bindposes#get",
@@ -26886,7 +26873,7 @@
                     },
                     {
                         "name": "triangles#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "vertexCount#get",
@@ -27030,7 +27017,7 @@
                     },
                     {
                         "name": "SetColors$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetColors",
@@ -27114,7 +27101,7 @@
                     },
                     {
                         "name": "ConvertArrayToListInPlace",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Clone",
@@ -27471,6 +27458,18 @@
                     {
                         "name": "Label",
                         "excluded": false
+                    },
+                    {
+                        "name": "ApplyOrientation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ArtPanel",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetExclaim",
+                        "excluded": false
                     }
                 ]
             },
@@ -27586,24 +27585,6 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "TowerPop.LampRig",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Tick",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Bonk",
                         "excluded": false
                     }
                 ]
@@ -27761,6 +27742,10 @@
                     {
                         "name": "FireBomb",
                         "excluded": true
+                    },
+                    {
+                        "name": "SanitizeRow",
+                        "excluded": false
                     }
                 ]
             },
@@ -28045,10 +28030,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "BuildExclaim",
-                        "excluded": false
-                    },
-                    {
                         "name": "ctor",
                         "excluded": false
                     },
@@ -28066,6 +28047,14 @@
                     },
                     {
                         "name": "Launch",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ExclaimWorld#get",
                         "excluded": false
                     }
                 ]
@@ -29438,7 +29427,7 @@
                     },
                     {
                         "name": "StringToHash",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HashToString",
@@ -29446,7 +29435,7 @@
                     },
                     {
                         "name": "NoticeNameHash",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isHuman#get",
@@ -29458,11 +29447,11 @@
                     },
                     {
                         "name": "avatar#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "avatar#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "speed#get",
@@ -29474,11 +29463,11 @@
                     },
                     {
                         "name": "animatorController#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "animatorController#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "angularVelocity#get",
@@ -29526,7 +29515,7 @@
                     },
                     {
                         "name": "layerCount#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isInitialized#get",
@@ -29534,7 +29523,7 @@
                     },
                     {
                         "name": "runtimeAnimatorController#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "runtimeAnimatorController#set",
@@ -29686,7 +29675,7 @@
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetTrigger$1",
@@ -29778,15 +29767,15 @@
                     },
                     {
                         "name": "AddTime",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ApplyLayerMixing",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetWeightFor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Update",
@@ -29794,7 +29783,7 @@
                     },
                     {
                         "name": "OnEnable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -29806,15 +29795,15 @@
                     },
                     {
                         "name": "TriggerEvents",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdateAnimatorController",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnStateChanged",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnMaskChanged",
@@ -29822,7 +29811,7 @@
                     },
                     {
                         "name": "Play$4",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Play$1",
@@ -29838,7 +29827,7 @@
                     },
                     {
                         "name": "Play$2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Rebind",
@@ -29894,7 +29883,7 @@
                     },
                     {
                         "name": "SyncLayers",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CalculateSyncDuration",
@@ -29902,7 +29891,7 @@
                     },
                     {
                         "name": "SampleMecanim",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CreateWASMSampler",
@@ -30254,7 +30243,7 @@
                     },
                     {
                         "name": "RemoveRaycasters",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -30662,7 +30651,7 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnCanvasHierarchyChanged",
@@ -30746,11 +30735,11 @@
                     },
                     {
                         "name": "referencePixelsPerUnit#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "referencePixelsPerUnit#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -31256,7 +31245,7 @@
                     },
                     {
                         "name": "Circle#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Hand#get",
@@ -31593,6 +31582,986 @@
                         "excluded": true
                     }
                 ]
+            },
+            {
+                "className": "UnityEngine.Physics",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "World#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "gravity#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "gravity#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autoSyncTransforms#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autoSyncTransforms#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autoSimulation#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autoSimulation#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IgnoreCollision",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Simulate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IgnoreLayerCollision",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Raycast$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Raycast$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Raycast",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Raycast$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastAll",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastAll$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastAll$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastNonAlloc$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastNonAlloc$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastNonAlloc",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Linecast",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Linecast$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Linecast$4",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Linecast$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Linecast$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Linecast$5",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SphereCast$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SphereCast",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SphereCast$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SphereCastAll$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SphereCastAll",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SphereCastNonAlloc$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SphereCastNonAlloc",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapSphere",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapSphereNonAlloc",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CheckSphere",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCast",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCast$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCast$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCast$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCastAll",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCastAll$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCastNonAlloc",
+                        "excluded": true
+                    },
+                    {
+                        "name": "BoxCastNonAlloc$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapBox",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapBox$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapBoxNonAlloc",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapBoxNonAlloc$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CheckBox",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CheckBox$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CapsuleCast",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CapsuleCast$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CapsuleCastAll",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CapsuleCastNonAlloc",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapCapsule",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OverlapCapsuleNonAlloc",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CheckCapsule",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ComputePenetration",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastInternal$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RaycastInternal",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GenerateCapsule",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CapRaycastDistance",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShouldHitTriggers",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.WedgeShadowMesh",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Build",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Rendering.GraphicsSettings",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "currentRenderPipeline#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "universalRenderPipelineAsset#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "defaultRenderPipeline#get",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Luna.Unity.DTO.UnityEngine.Assets.ScriptableRendererData",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Luna.Unity.DTO.UnityEngine.Assets.UniversalRenderPipelineAsset",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Rendering.RenderPipelineAsset",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "terrainBrushPassIndex#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "renderingLayerMaskNames#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autodeskInteractiveShader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autodeskInteractiveTransparentShader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autodeskInteractiveMaskedShader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "terrainDetailLitShader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "terrainDetailGrassShader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "terrainDetailGrassBillboardShader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultParticleMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultLineMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultTerrainMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultUIMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultUIOverdrawMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultUIETC1SupportedMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "default2DMaterial#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultShader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultSpeedTree7Shader#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "defaultSpeedTree8Shader#get",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.Objects",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Create",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Create$1",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.ChestModelInfo",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEditor.Animations.AnimatorControllerLayer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "isAdditive#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "iKPass#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "iKPass#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetState",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEditor.Animations.AnimatorState",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEditor.Animations.AnimatorStateMachine",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Resolve",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Animator.MotionSet",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Animator.ParameterState",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.AnimatorControllerParameter",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Animators.StateMachine",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetupStateMachine",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SwitchToState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTime",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TriggerAnimationEvents",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateStateParameters",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CheckForTransitionsToPlay",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTimeToStates",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EvaluateAnyTransition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EvaluateStateTransition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CalculateEffectiveState",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CheckForTransitionsToSchedule",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.AnimatorStateInfo",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "State#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "shortNameHash#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SpeedValue#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTime",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateFromParameters",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ValidateParameters",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsName",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Reset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnStateEnter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnStateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnStateExit",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.RuntimeAnimatorController",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetState",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetState$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMotion",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetBehaviour",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetBehaviours",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SendNotification",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Motion",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "SetParameters",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResetSamplers",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.AnimatorStateInfo.NoStateInfo",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "shortNameHash#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsName",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEditor.Animations.AnimatorController",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetState",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetState$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetMotion",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetBehaviour",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetBehaviours",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.AnimationClip",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "empty#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "frameRate#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "frameRate#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasGenericRootTransform#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasGenericRootTransform#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasMotionCurves#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasMotionCurves#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasMotionFloatCurves#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasMotionFloatCurves#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasRootCurves#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "hasRootCurves#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "humanMotion#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "humanMotion#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "legacy#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "legacy#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddEvent",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetCurve",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AddMemberNotation",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EnsureQuaternionContinuity",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ClearCurves",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SampleAnimation",
+                        "excluded": true
+                    },
+                    {
+                        "name": "PullOrphanEvents",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Sample",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetLastTimingAmongEvents",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.SkinnedMeshRenderer",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "m_BlendShapeWeights#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "m_BlendShapeWeights#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "sharedMesh#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "sharedMesh#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "rootBone#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "rootBone#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bones#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "bones#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "blendShape#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetBlendShapeWeight",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetBlendShapeWeight",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.UiArt",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Load",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.RotateRing",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Renderer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddArrow",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Steps",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Dir",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTop",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddWalls",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddCap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Visible#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Show",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Hide",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TowerPop.RotateRing.Builder",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Add",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tri",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Build",
+                        "excluded": false
+                    }
+                ]
             }
         ],
         "stubberDataList": [],
@@ -31653,7 +32622,18 @@
                     "script": "",
                     "ext": ""
                 },
-                "overrides": []
+                "overrides": [
+                    {
+                        "channels": 1,
+                        "startTime": "00:00.000",
+                        "endTime": "00:00.000",
+                        "lengthInSeconds": 0.0,
+                        "bitrate": 64,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/TowerPop/Resources/Sfx/music_loop.wav"
+                    }
+                ]
             },
             "font": {
                 "default": {
@@ -31686,13 +32666,13 @@
     },
     "postprocesses": {
         "ssao": {
-            "isActive": false,
+            "isActive": true,
             "samplingQuality": 2,
-            "normalsQuality": 0,
-            "blurQuality": 0,
-            "radius": 0.1,
+            "normalsQuality": 1,
+            "blurQuality": 1,
+            "radius": 1.0,
             "intensity": 1.0,
-            "falloff": 100.0
+            "falloff": 50.0
         }
     },
     "logLevel_Cs": "error",
