@@ -1,58 +1,60 @@
 # Tower Pop
 
-Portföy playable'ı: oyuncak sandığından yükselen silindir kulede 3D match-3.
-Blokları halka ya da sütun boyunca eşleştir, kuleyi sandığa geri it, robotu
-tavan lambasından 45 saniye uzak tut.
+[Türkçe](README.tr.md)
 
-- Tasarım: `docs/superpowers/specs/2026-09-13-tower-pop-design.md`
-- Uygulama planı: `docs/superpowers/plans/2026-09-13-tower-pop.md`
-- Playworks bulguları ve ölçümler: `docs/playworks-spike.md`
+A portfolio playable: 3D match-3 on a cylindrical tower rising out of a toy chest.
+Match blocks along a ring or a column, push the tower back into the chest, and
+keep the robot away from the ceiling lamp for 45 seconds.
 
-## Gereksinimler
+- Design: `docs/superpowers/specs/2026-09-13-tower-pop-design.md`
+- Implementation plan: `docs/superpowers/plans/2026-09-13-tower-pop.md`
+- Playworks findings and measurements: `docs/playworks-spike.md`
 
-Unity **6000.0.83f1** (Playworks 7.2.0 en fazla 6000.0'ı destekler), Unity CLI
-(`unity`), Playworks SDK `../stackrunner-unity/playworks/7.2.0` (manifest'te
-`file:` yoluyla bağlı).
+## Requirements
 
-## Komutlar
+Unity **6000.0.83f1** (Playworks 7.2.0 supports up to 6000.0), Unity CLI
+(`unity`), Playworks SDK `../stackrunner-unity/playworks/7.2.0` (linked in the
+manifest via a `file:` path).
 
-Hepsi bu klasörden ve **Editor kapalıyken**:
+## Commands
 
-| İş | Komut |
+All from this folder, **with the Editor closed**:
+
+| Task | Command |
 |---|---|
-| Proje ayarları | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSetup.Configure -logFile TowerPop/Logs/setup.log` |
-| Sembol atlası + Block.mat | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpArt.Generate -logFile TowerPop/Logs/art.log` |
-| Ana sahne | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpScene.Create -logFile TowerPop/Logs/scene.log` |
-| Testler | `unity test TowerPop --mode EditMode --output TowerPop/Logs/tests.xml` |
-| Duman testi | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSmoke.Run -logFile TowerPop/Logs/smoke.log` |
-| Kompozisyon çekimi | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpCapture.CaptureWorld -logFile TowerPop/Logs/capture.log` |
-| asmdef'siz export modu | `powershell -File tools/export-mode.ps1 on` / `off` |
+| Project settings | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSetup.Configure -logFile TowerPop/Logs/setup.log` |
+| Symbol atlas + Block.mat | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpArt.Generate -logFile TowerPop/Logs/art.log` |
+| Main scene | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpScene.Create -logFile TowerPop/Logs/scene.log` |
+| Tests | `unity test TowerPop --mode EditMode --output TowerPop/Logs/tests.xml` |
+| Smoke test | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpSmoke.Run -logFile TowerPop/Logs/smoke.log` |
+| Composition capture | `unity run TowerPop -- -executeMethod TowerPop.EditorTools.TpCapture.CaptureWorld -logFile TowerPop/Logs/capture.log` |
+| Export mode without asmdefs | `powershell -File tools/export-mode.ps1 on` / `off` |
 
-## Mimari
+## Architecture
 
-| Katman | Nerede | Not |
+| Layer | Where | Notes |
 |---|---|---|
-| Oyun mantığı | `Assets/TowerPop/Logic` | Unity'siz C#: `Board` (8×14 ızgara, satır 0 tepede, **alttan dolum**), `Feeder`, `Rise`, `AdRules`, `AdFlow`, `TutorialBoard` |
-| Görünüm | `Runtime/Tower` | `TowerView` mantığın olay listesini fazlar halinde oynatır, tahtayı okumaz |
-| Girdi | `Runtime/Tower/TowerInput` | blokta başlayan kaydırma = swap, kule dışında = döndür |
-| Dünya ve rig'ler | `Runtime/Art` | prosedürel placeholder'lar, `ModelSlot` |
-| Efekt | `Runtime/Fx` | ParticleSystem yok: mesh havuzu |
-| HUD | `Runtime/UI` | uGUI, çalışma anında üretilen sprite'lar |
-| Oturum | `Runtime/Game/GameRoot` | tek zaman kaynağı, reklam akışı, Playworks çağrıları |
+| Game logic | `Assets/TowerPop/Logic` | Unity-free C#: `Board` (8×14 grid, row 0 at the top, **fills from the bottom**), `Feeder`, `Rise`, `AdRules`, `AdFlow`, `TutorialBoard` |
+| View | `Runtime/Tower` | `TowerView` plays back the logic's event list in phases and never reads the board |
+| Input | `Runtime/Tower/TowerInput` | a drag that starts on a block = swap, outside the tower = rotate |
+| World and rigs | `Runtime/Art` | procedural placeholders, `ModelSlot` |
+| Effects | `Runtime/Fx` | no ParticleSystem: mesh pool |
+| HUD | `Runtime/UI` | uGUI, sprites generated at runtime |
+| Session | `Runtime/Game/GameRoot` | single time source, ad flow, Playworks calls |
 
-Sahnede yalnızca `GameRoot` var; her şey çalışma anında koddan kurulur.
+The scene only contains `GameRoot`; everything else is built from code at runtime.
 
-## Placeholder modeli gerçek modelle değiştirmek
+## Replacing a placeholder model with a real one
 
-Her model bir `ModelSlot` kökünün `content` çocuğu altında. Gerçek modeli
-`content` altına koy, eskisini sil; **aşağıdaki düğüm adları korunursa oyun
-kodu değişmez**:
+Every model sits under the `content` child of a `ModelSlot` root. Put the real
+model under `content` and delete the old one; **as long as the node names below
+are kept, the game code does not change**:
 
-| Slot | Köken | Zorunlu düğümler |
+| Slot | Origin | Required nodes |
 |---|---|---|
-| `robot` | ayak tabanı, yüz −Z, yükseklik ≈ 0.83 m | `body`, `head`, `visor`, `eye_l`, `eye_r`, `antenna`, `arm_l`, `arm_r` (omuz pivotu), `foot_l`, `foot_r` |
-| `chest` | zemin merkezi, iç yarı genişlik ≥ 1.4 m, ağız y = 1.0 | `lid` (arka menteşe pivotu; açık x = 110°) |
-| `lamp` | tavan bağlantısı, ampul altı y = 7.35 | `shade` (sallanma pivotu), `bulb` |
-| `shelf`, `bed`, `teddy`, `toy_car`, `block_stack`, `window` | zemin/duvar | — |
+| `robot` | sole of the feet, facing −Z, height ≈ 0.83 m | `body`, `head`, `visor`, `eye_l`, `eye_r`, `antenna`, `arm_l`, `arm_r` (shoulder pivot), `foot_l`, `foot_r` |
+| `chest` | floor centre, inner half-width ≥ 1.4 m, opening at y = 1.0 | `lid` (rear hinge pivot; open at x = 110°) |
+| `lamp` | ceiling mount, bottom of the bulb at y = 7.35 | `shade` (swing pivot), `bulb` |
+| `shelf`, `bed`, `teddy`, `toy_car`, `block_stack`, `window` | floor/wall | — |
 
-Kama bloklar (`WedgeMesh`) değiştirilmez: tam 45° ve yarıçap oyun mantığının parçası.
+The wedge blocks (`WedgeMesh`) are not replaced: the exact 45° and the radius are part of the game logic.
